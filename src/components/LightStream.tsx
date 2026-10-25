@@ -22,8 +22,7 @@ export function LightStream() {
       const x = side * 12 + smx * 2;
       const y = Math.cos(p * Math.PI * 0.6) * 6 + Math.sin(time) * 1.5 + smy * 2;
       const rot = -side * 8 + Math.sin(time * 0.8) * 1;
-      const flip = Math.cos(p * Math.PI * 0.6) < 0 ? -1 : 1;
-      el.style.transform = `translate(${x}vw, ${y}vh) rotate(${rot}deg) scale(${1.15 * flip}, ${1.15 + Math.sin(time * 1.3) * 0.02})`;
+      el.style.transform = `translate(${x}vw, ${y}vh) rotate(${rot}deg) scale(1.15, ${1.15 + Math.sin(time * 1.3) * 0.02})`;
       raf = requestAnimationFrame(loop);
     };
     const onMove = (e: PointerEvent) => {
@@ -41,7 +40,7 @@ export function LightStream() {
         ref={ref}
         src={wave}
         alt=""
-        className="absolute inset-0 h-full w-full object-cover transition-[scale] duration-700"
+        className="absolute inset-0 h-full w-full object-cover"
         style={{ mixBlendMode: "screen", willChange: "transform" }}
       />
     </div>
