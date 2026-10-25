@@ -8,7 +8,7 @@ const INITIAL: Node[] = [
   { id: 3, title: "Send to packing", sub: "google sheets", tag: "DO", x: 190, y: 170 },
   { id: 4, title: "Ask ops lead", sub: "approval · slack", tag: "WAIT", x: 370, y: 90 },
 ];
-const EDGES = [[1, 2], [1, 3], [2, 4]];
+const EDGES: [number, number][] = [[1, 2], [1, 3], [2, 4]];
 const RUNS = [
   ["20:31:04", "order #4821 · S$1,240", "waiting"],
   ["20:30:52", "order #4820 · S$88", "142 ms"],
