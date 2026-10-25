@@ -58,8 +58,8 @@ export function LightStream() {
       }
       const band = (c: CanvasRenderingContext2D, k: number, dy = 0) => {
         c.beginPath();
-        for (let i = 0; i <= N; i++) { const y = mid[i] - th[i] * k + dy; i ? c.lineTo(xs[i], y) : c.moveTo(xs[i], y); }
-        for (let i = N; i >= 0; i--) c.lineTo(xs[i], mid[i] + th[i] * k * 0.6 + dy);
+        for (let i = 0; i <= N; i++) { const y = mid[i]! - th[i]! * k + dy; i ? c.lineTo(xs[i]!, y) : c.moveTo(xs[i]!, y); }
+        for (let i = N; i >= 0; i--) c.lineTo(xs[i]!, mid[i]! + th[i]! * k * 0.6 + dy);
         c.closePath();
         c.fill();
       };
