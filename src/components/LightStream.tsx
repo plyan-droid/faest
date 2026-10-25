@@ -46,8 +46,15 @@ export function LightStream() {
       const phase = s * 0.006 + (reduce ? 0 : t * 0.0006);
       const amp = h * 0.045;
       const descend = (prog - 0.15) * h * 0.25;
+      // colours slide forward: each strip samples a ping-pong shifted column
+      const w = window.innerWidth;
+      const bh = Math.max(h * 1.6, (w * 1.1) / ar), bw = bh * ar, ox = (w - bw) / 2;
+      const off = s * 0.0006 + (reduce ? 0 : t * 0.00002);
       strips.forEach((el, i) => {
         const u = i / (STRIPS - 1);
+        const m = (((u - off) % 2) + 2) % 2;
+        const src = m > 1 ? 2 - m : m;
+        el.style.backgroundPositionX = `${ox - src * w}px`;
         const y = Math.sin(u * Math.PI * 2.2 - phase) * amp * (0.4 + u * 0.8);
         // thick -> thin -> thick pulse travelling forward with scroll
         const k = Math.sin(u * Math.PI * 3 - phase * 1.3);
