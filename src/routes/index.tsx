@@ -2,6 +2,22 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { LightStream } from "@/components/LightStream";
 import { StudioPanel } from "@/components/StudioPanel";
+import { AwardsStrip, PartnerMarquee } from "@/components/TrustStrips";
+import yadah from "@/assets/logos/yadah-wang.png.asset.json";
+
+const HOW = [
+  ["Describe the work", "Explain the outcome, the people involved, and the systems the process needs to connect."],
+  ["Review the workflow", "Inspect the generated steps, adjust the logic, and add the right approvals and follow-ups."],
+  ["Approve and improve", "Launch with human oversight, monitor how work moves, and refine the process over time."],
+];
+const PICK = [
+  ["Trained on your data", "Upload docs, paste SOPs, connect your tools. Agents learn your business, not generic answers."],
+  ["Process-aware", "Map the people, systems, rules, approvals and follow-ups behind the work, not just the prompt."],
+  ["Review before launch", "Inspect generated steps, adjust the logic, and approve a workflow before it goes live."],
+  ["Built for operations", "Turn repeatable business processes into visible workflows your team can understand and improve."],
+  ["Flexible by design", "Start from your business intent and shape each workflow around the tools and decisions involved."],
+  ["Human-in-the-loop", "Approval gates, escalation rules, real-time monitoring. AI augments your team, never replaces oversight."],
+];
 
 export const Route = createFileRoute("/")({
   head: () => ({

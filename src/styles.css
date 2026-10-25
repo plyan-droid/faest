@@ -142,3 +142,7 @@
 }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.035em; }
 body { font-family: var(--font-sans); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 40s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
