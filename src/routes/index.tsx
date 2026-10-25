@@ -4,7 +4,7 @@ import { LightStream } from "@/components/LightStream";
 import { StudioPanel } from "@/components/StudioPanel";
 import { AwardsStrip, PartnerMarquee } from "@/components/TrustStrips";
 import yadah from "@/assets/logos/yadah-wang.png.asset.json";
-import wordmark from "@/assets/faest-wordmark.png.asset.json";
+import wordmark from "@/assets/faest-wordmark-t.png.asset.json";
 
 const HOW = [
   ["Describe the work", "Explain the outcome, the people involved, and the systems the process needs to connect."],
