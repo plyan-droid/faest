@@ -4,6 +4,7 @@ import { LightStream } from "@/components/LightStream";
 import { StudioPanel } from "@/components/StudioPanel";
 import { AwardsStrip, PartnerMarquee } from "@/components/TrustStrips";
 import yadah from "@/assets/logos/yadah-wang.png.asset.json";
+import wordmark from "@/assets/faest-wordmark-t.png.asset.json";
 
 const HOW = [
   ["Describe the work", "Explain the outcome, the people involved, and the systems the process needs to connect."],
@@ -22,9 +23,9 @@ const PICK = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Morpheus Labs | AI Agents for Business in Singapore" },
+      { title: "FæST | AI Agents for Business in Singapore" },
       { name: "description", content: "AI agents that handle sales, marketing, customer support and property operations on WhatsApp and beyond. Built in Singapore. Live in days, not months." },
-      { property: "og:title", content: "Morpheus Labs | AI Agents for Business in Singapore" },
+      { property: "og:title", content: "FæST | AI Agents for Business in Singapore" },
       { property: "og:description", content: "AI agents that handle sales, marketing, customer support and property operations on WhatsApp and beyond." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -89,14 +90,14 @@ const RESULTS = [
 ];
 const QUOTES = [
   ["The AI-powered Event Scheduler has transformed the way we work by eliminating operational pain points we've struggled with for years. It frees up our time to focus on higher-value tasks, improve efficiency, and ultimately deliver happier customers.", "Charlton Kwan", "Head of Sales, Marine Division, ST Engineering"],
-  ["By leveraging Morpheus Labs' AI suite, we're able to focus more on product innovation while significantly shortening our time to market. At the same time, we've reduced development costs by up to 90%.", "Anson Tan", "Country Head, Viu International Ltd / PCCW"],
-  ["With Morpheus Labs, Huawei is well poised to offer a suite of offerings and tools to companies globally who wish to adopt AI technology into their inventory or system.", "Daniel Zhou", "President of Latin America and the Caribbean, Huawei"],
-  ["The search for the right partner was paramount to ensure the quality of training received by our attendees are up to date. With Morpheus Labs, we are able to bridge the gap between tech and non-tech users by using their platform.", "Thomas Yeoh", "Director for Corporate Development, PhillipCapital"],
+  ["By leveraging FæST's AI suite, we're able to focus more on product innovation while significantly shortening our time to market. At the same time, we've reduced development costs by up to 90%.", "Anson Tan", "Country Head, Viu International Ltd / PCCW"],
+  ["With FæST, Huawei is well poised to offer a suite of offerings and tools to companies globally who wish to adopt AI technology into their inventory or system.", "Daniel Zhou", "President of Latin America and the Caribbean, Huawei"],
+  ["The search for the right partner was paramount to ensure the quality of training received by our attendees are up to date. With FæST, we are able to bridge the gap between tech and non-tech users by using their platform.", "Thomas Yeoh", "Director for Corporate Development, PhillipCapital"],
 ];
 const NAV = [["Solutions", "#solutions"], ["Industries", "#industries"], ["Results", "#results"], ["Contact", "#contact"]];
 
 function Logo() {
-  return <a href="#top" className="font-display text-xl font-semibold tracking-tight text-foreground">Morpheus <span className="text-brand">Labs</span></a>;
+  return <a href="#top" className="inline-flex items-center"><img src={wordmark.url} alt="FæST" className="h-8 w-auto" /></a>;
 }
 
 function Index() {
@@ -220,7 +221,7 @@ function Index() {
 
         <section className="mx-auto max-w-6xl px-6 py-24">
           <div className="reveal max-w-2xl">
-            <Eyebrow>Why teams pick Morpheus</Eyebrow>
+            <Eyebrow>Why teams pick FæST</Eyebrow>
             <h2 className="text-4xl text-foreground md:text-5xl">The infrastructure for <Em>serious AI.</Em></h2>
             <p className="mt-5 text-muted-foreground">Built for teams that need AI to move real work forward with clarity and control.</p>
           </div>
@@ -270,7 +271,7 @@ function Index() {
           <figure className="glass reveal mt-16 grid items-center gap-8 rounded-[18px] p-8 md:grid-cols-[180px_1fr] md:p-10">
             <img src={yadah.url} alt="Yadah Wang" loading="lazy" className="h-40 w-40 rounded-full object-cover" />
             <div>
-              <blockquote className="font-serif text-xl italic text-foreground md:text-2xl">“Working with Morpheus Labs has really helped us modernise our operations. Their WhatsApp and LINE AI Agent makes order tracking and supplier coordination so much easier. Our team spends less time on admin and more time giving customers the best experience possible.”</blockquote>
+              <blockquote className="font-serif text-xl italic text-foreground md:text-2xl">“Working with FæST has really helped us modernise our operations. Their WhatsApp and LINE AI Agent makes order tracking and supplier coordination so much easier. Our team spends less time on admin and more time giving customers the best experience possible.”</blockquote>
               <figcaption className="mt-4 text-sm"><span className="text-foreground">Yadah Wang</span><span className="text-muted-foreground"> · Head of Commercial at Craveva & CTO of I Love Taimei</span></figcaption>
             </div>
           </figure>
@@ -290,17 +291,17 @@ function Index() {
             <h2 className="text-5xl text-foreground md:text-6xl">Let's build your <Em>AI workforce.</Em></h2>
             <p className="mx-auto mt-6 max-w-xl text-muted-foreground">Tell us the task that eats the most of your team's time. We'll show you what an agent can take off their plate. No commitment required.</p>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
-              <a href="mailto:hello@morpheuslabs.io" className={btnPrimary}>Book a free scoping call</a>
+              <a href="mailto:hello@faest.io" className={btnPrimary}>Book a free scoping call</a>
               <a href="#contact" className={btnGhost}>Chat with us on WhatsApp</a>
             </div>
-            <p className="mt-8 font-mono text-xs text-muted-foreground">hello@morpheuslabs.io · morpheuslabs.io · Singapore</p>
+            <p className="mt-8 font-mono text-xs text-muted-foreground">hello@faest.io · faest.io · Singapore</p>
           </div>
         </section>
       </main>
 
       <footer className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-3 px-6 py-8 font-mono text-xs text-muted-foreground md:flex-row">
-          <span>Morpheus Labs · Singapore · © 2026 · Our WhatsApp AI platform: Quicksales.ai</span>
+          <span>FæST · Singapore · © 2026 · Our WhatsApp AI platform: Quicksales.ai</span>
           <span className="flex flex-wrap gap-4">
             {NAV.map(([l, h]) => <a key={l} href={h} className="hover:text-foreground">{l}</a>)}
             <a href="#top" className="hover:text-foreground">Privacy policy</a>
