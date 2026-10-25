@@ -146,3 +146,23 @@ body { font-family: var(--font-sans); }
 .marquee { animation: marquee 40s linear infinite; }
 .marquee:hover { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
+
+.light-stream { mix-blend-mode: screen; }
+.light-stream-wave {
+  isolation: isolate;
+  --wave-mask: radial-gradient(ellipse 60% 55% at 50% 50%, oklch(0 0 0) 45%, transparent 100%);
+  mask-image: var(--wave-mask);
+  -webkit-mask-image: var(--wave-mask);
+  will-change: transform, filter;
+}
+.light-stream-texture {
+  background-size: cover;
+  background-position: center;
+}
+.light-stream-colours {
+  background-image: linear-gradient(90deg, var(--primary), var(--teal) 17%, var(--olive) 34%, var(--accent) 50%, var(--olive) 66%, var(--teal) 83%, var(--primary));
+  background-size: 100% 100%;
+  background-repeat: repeat-x;
+  mix-blend-mode: color;
+  will-change: background-position;
+}

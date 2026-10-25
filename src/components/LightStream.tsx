@@ -5,15 +5,18 @@ import wave from "@/assets/light-wave.jpg";
  * The Faest light wave, rendered from a still matching the brand sample.
  * One continuous image with feathered edges (no seams, no pixelation).
  * Scroll (smoothed with lerp) swings it left and right across the screen,
- * pulses it thick/thin and slides the colours forward. Leans toward the mouse.
+ * pulses it thick/thin and moves a continuous colour wash forward.
+ * The wash recolours the still without moving or slicing its texture.
  * Reduced motion: static, redrawn only on scroll.
  */
 export function LightStream() {
   const img = useRef<HTMLDivElement>(null);
+  const colours = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = img.current;
-    if (!el) return;
+    const colourLayer = colours.current;
+    if (!el || !colourLayer) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0, s = window.scrollY;
     let mx = 0, my = 0, tmx = 0, tmy = 0;
@@ -29,9 +32,10 @@ export function LightStream() {
       const y = (prog - 0.15) * h * 0.25 + my * 15;
       const tilt = mx * 1.5;
       el.style.transform = `translate3d(${x}vw, ${y}px, 0) rotate(${tilt}deg) scale(1.08, ${1 + k * 0.18})`;
-      // colours slide forward with scroll (hue shift moves blue->teal->lime->orange)
-      const hue = Math.sin(s * 0.0015 + (reduce ? 0 : t * 0.00015)) * 18;
-      el.style.filter = `brightness(${1 + k * 0.12}) hue-rotate(${hue}deg)`;
+      // A seamless gradient travels over the intact image, in the same scroll
+      // direction as the thickness pulse. No hue rotation or resampled strips.
+      colourLayer.style.backgroundPosition = `${s * 0.3}px 0`;
+      el.style.filter = `brightness(${1 + k * 0.12})`;
     };
 
     const onMouse = (e: PointerEvent) => {
@@ -59,22 +63,15 @@ export function LightStream() {
     return () => { cancelAnimationFrame(raf); window.removeEventListener("pointermove", onMouse); };
   }, []);
 
-  const mask = "radial-gradient(ellipse 60% 55% at 50% 50%, #000 45%, transparent 100%)";
-
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" style={{ mixBlendMode: "screen" }}>
+    <div aria-hidden className="light-stream pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <div
         ref={img}
-        className="absolute -inset-[20%]"
-        style={{
-          backgroundImage: `url(${wave})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          maskImage: mask,
-          WebkitMaskImage: mask,
-          willChange: "transform, filter",
-        }}
-      />
+        className="light-stream-wave absolute -inset-[20%]"
+      >
+        <div className="light-stream-texture absolute inset-0" style={{ backgroundImage: `url(${wave})` }} />
+        <div ref={colours} className="light-stream-colours absolute inset-0" />
+      </div>
     </div>
   );
 }
