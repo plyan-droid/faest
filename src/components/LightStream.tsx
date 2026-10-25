@@ -24,10 +24,10 @@ export function LightStream() {
       // cover sizing, slightly oversized so ripples never reveal edges
       const bh = Math.max(h * 1.6, (w * 1.1) / ar), bw = bh * ar;
       const ox = (w - bw) / 2, oy = (h - bh) / 2;
-      const sw = w / STRIPS;
+      const sw = Math.ceil(w / STRIPS);
       strips.forEach((el, i) => {
         el.style.left = `${i * sw}px`;
-        el.style.width = `${sw + 1}px`;
+        el.style.width = `${sw + 2}px`;
         el.style.backgroundSize = `${bw}px ${bh}px`;
         el.style.backgroundPosition = `${ox - i * sw}px ${oy}px`;
       });
@@ -63,7 +63,7 @@ export function LightStream() {
       ref={wrap}
       aria-hidden
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-      style={{ mixBlendMode: "screen" }}
+      style={{ mixBlendMode: "screen", filter: "blur(3px)" }}
     >
       {Array.from({ length: STRIPS }, (_, i) => (
         <div
