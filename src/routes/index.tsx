@@ -5,6 +5,7 @@ import { StudioPanel } from "@/components/StudioPanel";
 import { AwardsStrip, PartnerMarquee } from "@/components/TrustStrips";
 import yadah from "@/assets/logos/yadah-wang.png.asset.json";
 import wordmark from "@/assets/faest-wordmark-t.png.asset.json";
+import { SolutionThumbnail } from "@/components/SolutionThumbnail";
 
 const HOW = [
   ["Describe the work", "Explain the outcome, the people involved, and the systems the process needs to connect."],
@@ -182,11 +183,14 @@ function Index() {
           </div>
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {SOLUTIONS.map(([n, d, b], i) => (
-              <article key={n} className="glass reveal flex flex-col rounded-[18px] p-6">
-                <p className="font-mono text-xs text-primary">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-3 text-xl text-foreground">{n}</h3>
-                <p className="mt-2 flex-1 text-sm text-muted-foreground">{d}</p>
-                <p className="mt-4 font-mono text-[11px] text-teal">Best for: {b}</p>
+              <article key={n} className="glass reveal group flex flex-col overflow-hidden rounded-[18px]">
+                <SolutionThumbnail index={i} />
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="font-mono text-xs text-primary">{String(i + 1).padStart(2, "0")}</p>
+                  <h3 className="mt-3 text-xl text-foreground">{n}</h3>
+                  <p className="mt-2 flex-1 text-sm text-muted-foreground">{d}</p>
+                  <p className="mt-4 font-mono text-[11px] text-teal">Best for: {b}</p>
+                </div>
               </article>
             ))}
           </div>
