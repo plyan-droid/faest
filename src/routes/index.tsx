@@ -10,6 +10,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Draw the work once. Morpheus connects your tools and runs your workflows on their own, made by Faest in Singapore." },
       { property: "og:title", content: "Morpheus by Faest | Workflow automation studio" },
       { property: "og:description", content: "Sketch the steps on a canvas. Morpheus runs them every time." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Index,
