@@ -21,7 +21,7 @@ export function LightStream() {
     let prog = 0, target = 0, mx = 0.5, smx = 0.5;
     const strands = Array.from({ length: 70 }, (_, i) => ({
       o: (i / 69 - 0.5) * 2,
-      c: COLORS[i % COLORS.length],
+      c: COLORS[i % COLORS.length]!,
       ph: Math.random() * Math.PI * 2,
       sp: 0.3 + Math.random() * 0.7,
       a: 0.25 + Math.random() * 0.5,
