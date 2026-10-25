@@ -1,11 +1,11 @@
 import { useEffect, useRef } from "react";
 
 /**
- * A soft, glowing aurora wave that winds down the page like an S:
- * it swings to the left (one "C"), then to the right (another "C"), and so on.
- * Scrolling moves you along the winding path. Colours come from CSS tokens.
- * Blur is done with CSS filters on the canvases (canvas ctx.filter is not
- * supported in Safari), and each layer is one filled ribbon so nothing stacks up.
+ * One soft, horizontal aurora ribbon (like the Faest hero): a thin blue tail on
+ * the left that widens and lifts toward the right, shifting blue → teal → lime → amber.
+ * Scrolling moves an S-shaped bend along it. Colours come from CSS tokens.
+ * Blur is applied with CSS filters (canvas ctx.filter is unsupported in Safari).
+ * Each layer is a single filled shape, so nothing stacks into hard masses.
  */
 export function LightStream() {
   const glowRef = useRef<HTMLCanvasElement>(null);
@@ -36,74 +36,54 @@ export function LightStream() {
       if (reduce) draw(0);
     };
 
-    // x position (0..1) of the winding path at a given page height.
-    const pathX = (docY: number, time: number) => {
-      const half = h * 0.48;
-      const a = (Math.PI * (docY - h * 0.38)) / half;
-      return 0.5 + 0.66 * Math.cos(a + Math.sin(time) * 0.12) + Math.sin((docY / h) * 3 + time * 2) * 0.015;
-    };
-
     const grad = (c: CanvasRenderingContext2D) => {
       const g = c.createLinearGradient(0, 0, w, 0);
-      [0.02, 0.38, 0.66, 0.98].forEach((stop, i) => g.addColorStop(stop, colors[i] ?? white));
+      [0.08, 0.4, 0.68, 0.95].forEach((s, i) => g.addColorStop(s, colors[i] ?? white));
       return g;
     };
 
     const draw = (t: number) => {
-      const time = reduce ? 0 : t * 0.00025;
-      const pts: { x: number; y: number; f: number }[] = [];
-      for (let sy = -h * 0.3; sy <= h * 1.3; sy += 6) {
-        const xf = pathX(sy + scroll, time);
-        const pull = reduce ? 0 : Math.exp(-Math.pow((sy / h - smy) / 0.25, 2)) * (smx - 0.5) * 0.06;
-        pts.push({ x: (xf + pull) * w, y: sy, f: Math.min(Math.max(xf, 0), 1) });
+      const time = reduce ? 0 : t * 0.0004;
+      const phase = (scroll / h) * Math.PI; // S bend travels as you scroll
+      const N = 80;
+      const mid: number[] = [], th: number[] = [], xs: number[] = [];
+      for (let i = 0; i <= N; i++) {
+        const u = i / N;
+        const x = -w * 0.05 + u * w * 1.1;
+        const s = Math.sin(u * Math.PI * 1.5 - phase + Math.sin(time) * 0.3);
+        const lean = Math.exp(-Math.pow((u - smx) / 0.2, 2)) * (smy - 0.5) * h * 0.08;
+        mid.push(h * (0.62 - 0.22 * u) + s * h * 0.12 + Math.sin(u * 5 + time * 2) * h * 0.012 + lean);
+        th.push(h * (0.012 + 0.16 * Math.pow(u, 1.6)) * (0.85 + 0.15 * Math.sin(time * 1.5 + u * 3)));
+        xs.push(x);
       }
-
-      // one stroked band per layer (a single stroke never stacks up on itself)
-      const ribbon = (c: CanvasRenderingContext2D, width: number, dy: number) => {
-        c.lineWidth = width;
-        c.lineCap = "round";
-        c.lineJoin = "round";
+      const band = (c: CanvasRenderingContext2D, k: number, dy = 0) => {
         c.beginPath();
-        pts.forEach((p, i) => (i ? c.lineTo(p.x, p.y + dy) : c.moveTo(p.x, p.y + dy)));
-        c.stroke();
-      };
-      const line = (c: CanvasRenderingContext2D) => {
-        c.beginPath();
-        pts.forEach((p, i) => (i ? c.lineTo(p.x, p.y) : c.moveTo(p.x, p.y)));
-        c.stroke();
+        for (let i = 0; i <= N; i++) { const y = mid[i]! - th[i]! * k + dy; i ? c.lineTo(xs[i]!, y) : c.moveTo(xs[i]!, y); }
+        for (let i = N; i >= 0; i--) c.lineTo(xs[i]!, mid[i]! + th[i]! * k * 0.6 + dy);
+        c.closePath();
+        c.fill();
       };
 
-      // soft glow (blurred by CSS)
       gctx.clearRect(0, 0, w, h);
-      gctx.globalCompositeOperation = "lighter";
-      gctx.strokeStyle = grad(gctx);
-      const layers: [number, number, number][] = [
-        [h * 0.36, 0.1, -h * 0.06],
-        [h * 0.2, 0.18, -h * 0.02],
-        [h * 0.1, 0.3, 0],
-        [h * 0.045, 0.45, 0],
-      ];
-      for (const [width, alpha, dy] of layers) { gctx.globalAlpha = alpha; ribbon(gctx, width, dy); }
+      gctx.fillStyle = grad(gctx);
+      gctx.globalAlpha = 0.16; band(gctx, 2.2, -h * 0.03);
+      gctx.globalAlpha = 0.28; band(gctx, 1.2);
+      gctx.globalAlpha = 0.5; band(gctx, 0.45);
       gctx.globalAlpha = 1;
 
-      // bright core and thin highlight (lightly blurred by CSS)
       cctx.clearRect(0, 0, w, h);
-      cctx.globalCompositeOperation = "lighter";
-      cctx.strokeStyle = grad(cctx);
-      cctx.globalAlpha = 0.55;
-      ribbon(cctx, h * 0.016, 0);
-      cctx.strokeStyle = white;
-      cctx.globalAlpha = 0.3;
-      cctx.lineWidth = 1.5;
-      line(cctx);
+      cctx.fillStyle = grad(cctx);
+      cctx.globalAlpha = 0.55; band(cctx, 0.12);
+      cctx.fillStyle = white;
+      cctx.globalAlpha = 0.18; band(cctx, 0.03);
       cctx.globalAlpha = 1;
     };
 
     const loop = (t: number) => {
       if (t - last >= 30) {
-        scroll += (target - scroll) * 0.12;
-        smx += (mx - smx) * 0.08;
-        smy += (my - smy) * 0.08;
+        scroll += (target - scroll) * 0.1;
+        smx += (mx - smx) * 0.06;
+        smy += (my - smy) * 0.06;
         draw(t);
         last = t;
       }
@@ -137,8 +117,8 @@ export function LightStream() {
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
-      <canvas ref={glowRef} className="absolute inset-0 h-full w-full" style={{ filter: "blur(26px)" }} />
-      <canvas ref={coreRef} className="absolute inset-0 h-full w-full" style={{ filter: "blur(3px)" }} />
+      <canvas ref={glowRef} className="absolute inset-0 h-full w-full" style={{ filter: "blur(30px)" }} />
+      <canvas ref={coreRef} className="absolute inset-0 h-full w-full" style={{ filter: "blur(4px)" }} />
     </div>
   );
 }
