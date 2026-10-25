@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import wave from "@/assets/light-wave.jpg";
 import colourMask from "@/assets/light-wave-colour-mask.png.asset.json";
+import glowMask from "@/assets/light-wave-soft-glow-mask.png.asset.json";
 
 /**
  * The Faest light wave, rendered from a still matching the brand sample.
@@ -70,7 +71,10 @@ export function LightStream() {
         ref={img}
         className="light-stream-wave absolute -inset-[20%]"
       >
-        <div className="light-stream-texture absolute inset-0" style={{ backgroundImage: `url(${wave})` }} />
+        <div
+          className="light-stream-texture absolute inset-0"
+          style={{ backgroundImage: `url(${wave})`, maskImage: `url(${glowMask.url})`, WebkitMaskImage: `url(${glowMask.url})` }}
+        />
         <div
           ref={colours}
           className="light-stream-colours absolute inset-0"
