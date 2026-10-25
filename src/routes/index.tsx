@@ -6,10 +6,10 @@ import { StudioPanel } from "@/components/StudioPanel";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Morpheus by Faest | Workflow automation studio" },
-      { name: "description", content: "Draw the work once. Morpheus connects your tools and runs your workflows on their own, made by Faest in Singapore." },
-      { property: "og:title", content: "Morpheus by Faest | Workflow automation studio" },
-      { property: "og:description", content: "Sketch the steps on a canvas. Morpheus runs them every time." },
+      { title: "Morpheus Labs | AI Agents for Business in Singapore" },
+      { name: "description", content: "AI agents that handle sales, marketing, customer support and property operations on WhatsApp and beyond. Built in Singapore. Live in days, not months." },
+      { property: "og:title", content: "Morpheus Labs | AI Agents for Business in Singapore" },
+      { property: "og:description", content: "AI agents that handle sales, marketing, customer support and property operations on WhatsApp and beyond." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -20,32 +20,72 @@ export const Route = createFileRoute("/")({
 const Em = ({ children }: { children: ReactNode }) => (
   <em className="text-brand pr-1 font-serif font-normal italic">{children}</em>
 );
-
-function Logo() {
-  return (
-    <a href="#top" className="font-display text-xl font-semibold tracking-tight text-foreground">
-      F<span className="text-brand">æ</span>ST
-    </a>
-  );
-}
+const Eyebrow = ({ children }: { children: ReactNode }) => (
+  <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-primary">{children}</p>
+);
 
 const btnPrimary = "bg-brand inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-glow transition hover:opacity-90";
 const btnGhost = "glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm text-foreground transition hover:border-primary";
 
-const STEPS = [
-  ["Pick a trigger", "Start from something that already happens: a new order, a signed form, an email from a client.", "when shopify.order.created"],
-  ["Add the rules", "Write the decisions your team makes by habit. Big orders go to a person. Small ones go straight through.", "if total > 500 → ask ops lead\nelse → send to packing"],
-  ["Let it run", "Morpheus runs the flow around the clock and pings the right person only when it needs a yes.", "✓ 1,284 runs today · 3 waiting"],
+const POINTS = [
+  ["Replies instantly", "Answers in seconds and remembers past conversations, even weeks later. Knows when to hand off to a real person instead of guessing."],
+  ["Real-time AI business intelligence", "Turns every conversation into clear numbers: meetings booked, deals closed, issues raised. You see what's working, not just how many messages went out."],
+  ["Works where your customers already are", "Runs inside WhatsApp, Instagram and Messenger, and gets smarter from every chat."],
 ];
-const STATS = [
-  ["200+", "apps it connects to, from Shopify to Xero"],
-  ["< 1 s", "typical time from trigger to first step"],
-  ["Every run", "logged, searchable and easy to replay"],
+const SOLUTIONS = [
+  ["Content Gen & Marketing AI", "Create images, videos and copy from one prompt, then schedule and measure them in one place.", "E-commerce, agencies, F&B, retail, media"],
+  ["AI Creative Studio", "A guided image studio. Set the look, add references, pick from multiple AI models, and generate.", "Marketing teams, creative agencies, product visuals"],
+  ["Customer Support AI", "24/7 answers on WhatsApp, with smart handover to your team when a person is needed.", "Enterprise, travel, finance"],
+  ["AI Chat for Operations", "Finance and supply chain agents inside chat. Order, reconcile and get answers without opening another app.", "Distributors, F&B, retail groups"],
+  ["Sales AI Suite", "3-way scheduling plus rental and sale deals run end to end on WhatsApp.", "Property, car dealers, recruitment, renovation"],
+  ["Property Intelligence", "Search every listing across your agency in chat. Find the unit and the agent who holds it.", "Property agencies"],
+  ["Rental Platform", "An Airbnb-style platform for long-term rentals. Tenants find, apply and pay in one place.", "Landlords, property managers"],
+  ["Property Management AI", "One branded app for residents, managers, security and technicians, with agents that do the work.", "Condos, estates, managing agents"],
+  ["Mall Management AI", "Tenants, shoppers and your ops team on one record. Agents do the chasing.", "Malls, retail centres"],
+  ["Training Management AI", "The full training lifecycle, from enquiry to certificate. Singapore-ready.", "Training providers, academies"],
 ];
+const TIMELINE = [
+  ["14:15", "It notices", "The escalator reports its own fault.", "Sense"],
+  ["14:15", "Case opens", "Priority set. The vendor response clock starts.", "Understand"],
+  ["14:16", "You approve", "One-tap approval, recorded in your name.", "Gate"],
+  ["14:17", "Everyone told", "Shoppers rerouted. Tenants notified.", "Prepare"],
+  ["15:40", "Job closed", "Photos, fault code and safety check logged.", "Record"],
+  ["15:41", "Writes itself up", "Day log and vendor scorecard updated.", "Record"],
+];
+const WHY = [
+  ["One case file for everyone.", "Tenants, shoppers and ops share one record. No re-typing."],
+  ["Agents that act, not just alert.", "They open the case, assign the vendor and chase the deadline."],
+  ["Approval gates built in.", "Money, access, data and safety always wait for a named person."],
+  ["Scoped and fully audited.", "Agents only act within their role. Every action is on record."],
+];
+const CONNECTS = "property management and ERP · building management and IoT · carpark and plate recognition · POS and turnover feeds · messaging and email · maintenance systems · access control · video management · accounting · single sign-on";
+const INDUSTRIES = [
+  ["Property & Real Estate", "Residential, commercial, property management"],
+  ["Education & Training", "Tuition centres, adult training schools, enrichment academies, preschools"],
+  ["Financial & Professional Services", "Insurance agencies, mortgage and loan brokers, legal consultancies, business coaching"],
+  ["Healthcare & Wellness", "Medical, dental, aesthetics, physiotherapy, TCM clinics"],
+  ["Lifestyle & Consumer", "Retail, travel agencies, beauty salons, fitness gyms"],
+];
+const RESULTS = [
+  ["PwC Singapore", "Smart compliance system", "Automated internal declarations of employee share trading."],
+  ["NCS", "Micropayments for DBS", "A blockchain-based micropayment solution, built with NCS."],
+  ["Ascentis", "AI-driven customer engagement", "Our AI built into Ascentis products, anticipating client needs, personalising interactions and speeding up replies."],
+];
+const QUOTES = [
+  ["The AI-powered Event Scheduler has transformed the way we work by eliminating operational pain points we've struggled with for years. It frees up our time to focus on higher-value tasks, improve efficiency, and ultimately deliver happier customers.", "Charlton Kwan", "Head of Sales, Marine Division, ST Engineering"],
+  ["By leveraging Morpheus Labs' AI suite, we're able to focus more on product innovation while significantly shortening our time to market. At the same time, we've reduced development costs by up to 90%.", "Anson Tan", "Country Head, Viu International Ltd / PCCW"],
+  ["With Morpheus Labs, Huawei is well poised to offer a suite of offerings and tools to companies globally who wish to adopt AI technology into their inventory or system.", "Daniel Zhou", "President of Latin America and the Caribbean, Huawei"],
+  ["The search for the right partner was paramount to ensure the quality of training received by our attendees are up to date. With Morpheus Labs, we are able to bridge the gap between tech and non-tech users by using their platform.", "Thomas Yeoh", "Director for Corporate Development, PhillipCapital"],
+];
+const NAV = [["Solutions", "#solutions"], ["Industries", "#industries"], ["Results", "#results"], ["Contact", "#contact"]];
+
+function Logo() {
+  return <a href="#top" className="font-display text-xl font-semibold tracking-tight text-foreground">Morpheus <span className="text-brand">Labs</span></a>;
+}
 
 function Index() {
   useEffect(() => {
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")), { threshold: 0.15 });
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")), { threshold: 0.12 });
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
@@ -57,77 +97,156 @@ function Index() {
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Logo />
           <div className="hidden gap-8 text-sm text-muted-foreground md:flex">
-            <a href="#studio" className="hover:text-foreground">Morpheus Studio</a>
-            <a href="#how" className="hover:text-foreground">How it works</a>
-            <a href="#start" className="hover:text-foreground">Pricing</a>
+            {NAV.map(([l, h]) => <a key={l} href={h} className="hover:text-foreground">{l}</a>)}
           </div>
           <div className="flex items-center gap-3">
-            <span className="glass hidden rounded-full px-3 py-1 font-mono text-xs text-muted-foreground sm:inline"><span className="text-accent">●</span> 1,284 runs today</span>
-            <a href="#start" className={btnPrimary}>Try Morpheus</a>
+            <span className="glass hidden rounded-full px-3 py-1 font-mono text-xs text-muted-foreground sm:inline"><span className="text-teal">●</span> agents online</span>
+            <a href="#contact" className={btnPrimary}>Book a scoping call</a>
           </div>
         </nav>
       </header>
 
       <main>
-        <section id="studio" className="mx-auto grid max-w-6xl items-center gap-14 px-6 pb-24 pt-20 lg:grid-cols-2">
+        <section className="mx-auto grid max-w-6xl items-center gap-14 px-6 pb-24 pt-20 lg:grid-cols-2">
           <div className="reveal">
-            <p className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-primary">Morpheus workflow studio</p>
-            <h1 className="text-5xl leading-[1.02] text-foreground md:text-6xl">Draw the work once. Let it <Em>run on its own.</Em></h1>
-            <p className="mt-6 max-w-md text-lg text-muted-foreground">Morpheus connects the tools your team already uses. You sketch the steps on a canvas, and it runs them every time, asking a person only when a decision needs one.</p>
+            <Eyebrow>AI agents for business · Singapore</Eyebrow>
+            <h1 className="text-5xl leading-[1.02] text-foreground md:text-6xl">AI agents that work <Em>for your business.</Em></h1>
+            <p className="mt-6 max-w-md text-lg text-muted-foreground">Sales, marketing, customer support and property operations, automated on WhatsApp and beyond. Your agents do the chasing. Your people make the decisions.</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#start" className={btnPrimary}>Start building free</a>
-              <a href="#how" className={btnGhost}><svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><path d="M0 0l10 6-10 6z" /></svg>See a flow in 90 seconds</a>
+              <a href="#contact" className={btnPrimary}>Book a free scoping call</a>
+              <a href="#story" className={btnGhost}><svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><path d="M0 0l10 6-10 6z" /></svg>Watch a demo</a>
             </div>
-            <p className="mt-6 font-mono text-xs text-muted-foreground">14-day trial · no credit card · set up in an afternoon</p>
+            <p className="mt-6 font-mono text-xs text-muted-foreground">Not sure which solution fits? We'll scope it with you. No commitment required.</p>
           </div>
           <div className="reveal"><StudioPanel /></div>
         </section>
 
-        <section id="how" className="mx-auto max-w-6xl px-6 py-24">
+        <section className="mx-auto max-w-6xl px-6 py-24">
           <div className="reveal max-w-2xl">
-            <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-primary">How it works</p>
-            <h2 className="text-4xl text-foreground md:text-5xl">Three steps from <Em>“we always do this”</Em> to done.</h2>
-            <p className="mt-5 text-muted-foreground">Most teams start with one task they repeat every week. Morpheus turns it into a flow in minutes, then keeps a record of every run so you can see what happened and why.</p>
+            <Eyebrow>Conversations that create opportunities</Eyebrow>
+            <h2 className="text-4xl text-foreground md:text-5xl">Most AI just answers messages. <Em>Ours learns what actually helps.</Em></h2>
+            <p className="mt-5 text-muted-foreground">Our agents get better with every conversation. They remember context, act on it, and show you what's working.</p>
           </div>
           <div className="mt-14 grid gap-5 md:grid-cols-3">
-            {STEPS.map(([t, d, c], i) => (
+            {POINTS.map(([t, d], i) => (
               <article key={t} className="glass reveal rounded-[18px] p-6" style={{ transitionDelay: `${i * 120}ms` }}>
-                <p className="font-mono text-xs text-primary">Step {i + 1}</p>
+                <p className="font-mono text-xs text-primary">0{i + 1}</p>
                 <h3 className="mt-3 text-2xl text-foreground">{t}</h3>
                 <p className="mt-3 text-sm text-muted-foreground">{d}</p>
-                <pre className="mt-5 whitespace-pre-wrap rounded-lg border border-border bg-background/60 p-3 font-mono text-xs text-teal">{c}</pre>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl px-6 py-16">
-          <div className="glass reveal grid rounded-[18px] md:grid-cols-3">
-            {STATS.map(([n, l]) => (
-              <div key={n} className="border-border p-8 md:border-r md:last:border-r-0">
-                <div className="text-brand font-display text-4xl font-semibold">{n}</div>
-                <p className="mt-2 text-sm text-muted-foreground">{l}</p>
+        <section id="solutions" className="mx-auto max-w-6xl px-6 py-24">
+          <div className="reveal max-w-2xl">
+            <Eyebrow>Our solutions</Eyebrow>
+            <h2 className="text-4xl text-foreground md:text-5xl">10 AI solutions. <Em>One platform.</Em></h2>
+            <p className="mt-5 text-muted-foreground">Each one can run on its own or together. Start with the problem that costs you the most time.</p>
+          </div>
+          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {SOLUTIONS.map(([n, d, b], i) => (
+              <article key={n} className="glass reveal flex flex-col rounded-[18px] p-6">
+                <p className="font-mono text-xs text-primary">{String(i + 1).padStart(2, "0")}</p>
+                <h3 className="mt-3 text-xl text-foreground">{n}</h3>
+                <p className="mt-2 flex-1 text-sm text-muted-foreground">{d}</p>
+                <p className="mt-4 font-mono text-[11px] text-teal">Best for: {b}</p>
+              </article>
+            ))}
+          </div>
+          <p className="reveal mt-10 text-center text-sm text-muted-foreground">Not sure which fits? We'll scope it with you. No commitment required.</p>
+        </section>
+
+        <section id="story" className="mx-auto max-w-6xl px-6 py-24">
+          <div className="reveal max-w-2xl">
+            <Eyebrow>One incident, start to finish</Eyebrow>
+            <h2 className="text-4xl text-foreground md:text-5xl">Saturday, 2:15pm. <Em>An escalator stops.</Em></h2>
+            <p className="mt-5 text-muted-foreground">Here's how our Mall Management AI handles it, with only one human decision in the chain.</p>
+          </div>
+          <ol className="mt-14 space-y-4 border-l border-border pl-6">
+            {TIMELINE.map(([t, s, d, st]) => (
+              <li key={s} className="glass reveal relative rounded-[18px] p-5">
+                <span className="bg-brand absolute -left-[31px] top-7 h-2.5 w-2.5 rounded-full" />
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="font-mono text-sm text-primary">{t} · <span className="text-foreground">{s}</span></p>
+                  <span className={`font-mono text-[11px] uppercase tracking-wider ${st === "Gate" ? "text-accent" : "text-teal"}`}>{st}</span>
+                </div>
+                <p className="mt-1 text-sm text-muted-foreground">{d}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-14 grid gap-5 md:grid-cols-2">
+            {WHY.map(([t, d]) => (
+              <div key={t} className="reveal"><h3 className="text-lg text-foreground">{t}</h3><p className="mt-1 text-sm text-muted-foreground">{d}</p></div>
+            ))}
+          </div>
+          <p className="reveal mt-10 text-sm text-muted-foreground"><span className="text-foreground">Connects to what you already run: </span>{CONNECTS}.</p>
+        </section>
+
+        <section id="industries" className="mx-auto max-w-6xl px-6 py-24">
+          <div className="reveal max-w-2xl">
+            <Eyebrow>Industries we serve</Eyebrow>
+            <h2 className="text-4xl text-foreground md:text-5xl">Built for businesses that <Em>sell and serve over chat.</Em></h2>
+          </div>
+          <div className="glass reveal mt-14 divide-y divide-border rounded-[18px]">
+            {INDUSTRIES.map(([n, d]) => (
+              <div key={n} className="grid gap-1 p-6 md:grid-cols-[320px_1fr]">
+                <h3 className="text-lg text-foreground">{n}</h3><p className="text-sm text-muted-foreground">{d}</p>
               </div>
+            ))}
+          </div>
+          <p className="reveal mt-8 text-sm text-muted-foreground">Not on the list? Our agents adapt to any business that sells or serves customers over chat.</p>
+        </section>
+
+        <section id="results" className="mx-auto max-w-6xl px-6 py-24">
+          <div className="reveal max-w-2xl">
+            <Eyebrow>Success stories</Eyebrow>
+            <h2 className="text-4xl text-foreground md:text-5xl">Projects that <Em>made an impact.</Em></h2>
+          </div>
+          <article className="glass reveal mt-14 rounded-[18px] p-8 shadow-glow md:p-10">
+            <p className="font-mono text-xs text-primary">ST Engineering · Singapore Airshow 2026 (Event AI Agent)</p>
+            <p className="mt-4 max-w-3xl text-2xl text-foreground md:text-3xl">They needed it in 4 weeks. We had a fully working AI agent for VIP scheduling and engagement live in <span className="text-brand font-semibold">10 days</span>.</p>
+          </article>
+          <div className="mt-5 grid gap-5 md:grid-cols-3">
+            {RESULTS.map(([c, t, d]) => (
+              <article key={c} className="glass reveal rounded-[18px] p-6">
+                <p className="font-mono text-xs text-primary">{c}</p>
+                <h3 className="mt-3 text-xl text-foreground">{t}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{d}</p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-16 grid gap-5 md:grid-cols-2">
+            {QUOTES.map(([q, n, r]) => (
+              <figure key={n} className="glass reveal rounded-[18px] p-6">
+                <blockquote className="font-serif text-lg italic text-foreground">“{q}”</blockquote>
+                <figcaption className="mt-4 text-sm"><span className="text-foreground">{n}</span><span className="text-muted-foreground"> · {r}</span></figcaption>
+              </figure>
             ))}
           </div>
         </section>
 
-        <section id="start" className="mx-auto max-w-3xl px-6 py-28 text-center">
+        <section id="contact" className="mx-auto max-w-3xl px-6 py-28 text-center">
           <div className="reveal">
-            <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-primary">Get started</p>
-            <h2 className="text-5xl text-foreground md:text-6xl">Build your first flow <Em>today.</Em></h2>
+            <Eyebrow>Get started</Eyebrow>
+            <h2 className="text-5xl text-foreground md:text-6xl">Let's build your <Em>AI workforce.</Em></h2>
+            <p className="mx-auto mt-6 max-w-xl text-muted-foreground">Tell us the task that eats the most of your team's time. We'll show you what an agent can take off their plate. No commitment required.</p>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
-              <a href="#top" className={btnPrimary}>Start building free</a>
-              <a href="#top" className={btnGhost}>Talk to the Faest team</a>
+              <a href="mailto:hello@morpheuslabs.io" className={btnPrimary}>Book a free scoping call</a>
+              <a href="#contact" className={btnGhost}>Chat with us on WhatsApp</a>
             </div>
+            <p className="mt-8 font-mono text-xs text-muted-foreground">hello@morpheuslabs.io · morpheuslabs.io · Singapore</p>
           </div>
         </section>
       </main>
 
       <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-2 px-6 py-8 font-mono text-xs text-muted-foreground sm:flex-row">
-          <span>© 2026 Faest · Singapore · Morpheus workflow studio</span>
-          <span>Concept draft. Stats and integrations are placeholders.</span>
+        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-3 px-6 py-8 font-mono text-xs text-muted-foreground md:flex-row">
+          <span>Morpheus Labs · Singapore · © 2026 · Our WhatsApp AI platform: Quicksales.ai</span>
+          <span className="flex flex-wrap gap-4">
+            {NAV.map(([l, h]) => <a key={l} href={h} className="hover:text-foreground">{l}</a>)}
+            <a href="#top" className="hover:text-foreground">Privacy policy</a>
+          </span>
         </div>
       </footer>
     </div>
