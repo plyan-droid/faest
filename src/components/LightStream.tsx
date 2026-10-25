@@ -66,16 +66,19 @@ export function LightStream() {
 
       gctx.clearRect(0, 0, w, h);
       gctx.fillStyle = grad(gctx);
-      gctx.globalAlpha = 0.16; band(gctx, 2.2, -h * 0.03);
-      gctx.globalAlpha = 0.28; band(gctx, 1.2);
-      gctx.globalAlpha = 0.5; band(gctx, 0.45);
+      gctx.globalAlpha = 0.32; band(gctx, 1.5);
+      gctx.globalAlpha = 0.6; band(gctx, 0.8);
+      gctx.globalAlpha = 0.9; band(gctx, 0.35);
       gctx.globalAlpha = 1;
 
       cctx.clearRect(0, 0, w, h);
       cctx.fillStyle = grad(cctx);
-      cctx.globalAlpha = 0.55; band(cctx, 0.12);
+      cctx.globalAlpha = 0.95; band(cctx, 0.16);
+      cctx.globalCompositeOperation = "lighter";
+      cctx.globalAlpha = 0.6; band(cctx, 0.08);
       cctx.fillStyle = white;
-      cctx.globalAlpha = 0.18; band(cctx, 0.03);
+      cctx.globalAlpha = 0.35; band(cctx, 0.025);
+      cctx.globalCompositeOperation = "source-over";
       cctx.globalAlpha = 1;
     };
 
@@ -117,8 +120,8 @@ export function LightStream() {
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
-      <canvas ref={glowRef} className="absolute inset-0 h-full w-full" style={{ filter: "blur(30px)" }} />
-      <canvas ref={coreRef} className="absolute inset-0 h-full w-full" style={{ filter: "blur(4px)" }} />
+      <canvas ref={glowRef} className="absolute inset-0 h-full w-full" style={{ filter: "blur(28px) saturate(1.4) brightness(1.2)" }} />
+      <canvas ref={coreRef} className="absolute inset-0 h-full w-full" style={{ filter: "blur(3px) saturate(1.3)", mixBlendMode: "screen" }} />
     </div>
   );
 }
