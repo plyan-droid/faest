@@ -1,48 +1,77 @@
 import { useEffect, useRef } from "react";
 import wave from "@/assets/light-wave.jpg";
 
+const STRIPS = 160;
+
 /**
  * The Faest light wave, rendered from a still matching the brand sample.
- * Scrolling makes it sway in an S (left bend, then right bend) and the mouse tilts it slightly.
+ * The image is cut into thin vertical strips; a ripple travels through them
+ * left to right as you scroll (a forward-moving snake), while the whole wave
+ * glides down the page with scroll progress. No side-to-side sway.
  */
 export function LightStream() {
-  const ref = useRef<HTMLImageElement>(null);
+  const wrap = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    const root = wrap.current;
+    if (!root) return;
+    const strips = Array.from(root.children) as HTMLDivElement[];
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let raf = 0, s = window.scrollY, mx = 0, my = 0, smx = 0, smy = 0;
+    let raf = 0, s = window.scrollY, ar = 16 / 9;
+
+    const layout = () => {
+      const w = window.innerWidth, h = window.innerHeight;
+      // cover sizing, slightly oversized so ripples never reveal edges
+      const bh = Math.max(h * 1.6, (w * 1.1) / ar), bw = bh * ar;
+      const ox = (w - bw) / 2, oy = (h - bh) / 2;
+      const sw = Math.ceil(w / STRIPS);
+      strips.forEach((el, i) => {
+        el.style.left = `${i * sw}px`;
+        el.style.width = `${sw + 2}px`;
+        el.style.backgroundSize = `${bw}px ${bh}px`;
+        el.style.backgroundPosition = `${ox - i * sw}px ${oy}px`;
+      });
+    };
+    const img = new Image();
+    img.onload = () => { ar = img.naturalWidth / img.naturalHeight; layout(); };
+    img.src = wave;
+    layout();
+
     const loop = (t: number) => {
       s += (window.scrollY - s) * 0.08;
-      smx += (mx - smx) * 0.05; smy += (my - smy) * 0.05;
-      const p = s / window.innerHeight;
-      const time = reduce ? 0 : t * 0.0004;
-      const side = Math.sin(p * Math.PI * 0.6); // swings left/right as you scroll: an S
-      const x = side * 12 + smx * 2;
-      const y = Math.cos(p * Math.PI * 0.6) * 6 + Math.sin(time) * 1.5 + smy * 2;
-      const rot = -side * 8 + Math.sin(time * 0.8) * 1;
-      el.style.transform = `translate(${x}vw, ${y}vh) rotate(${rot}deg) scale(1.4, ${1.4 + Math.sin(time * 1.3) * 0.02})`;
+      const h = window.innerHeight;
+      const max = Math.max(1, document.documentElement.scrollHeight - h);
+      const prog = s / max;
+      // phase advances with scroll (and a slow idle crawl) => ripple moves forward
+      const phase = s * 0.006 + (reduce ? 0 : t * 0.0006);
+      const amp = h * 0.045;
+      const descend = (prog - 0.15) * h * 0.25;
+      strips.forEach((el, i) => {
+        const u = i / (STRIPS - 1);
+        const y = Math.sin(u * Math.PI * 2.2 - phase) * amp * (0.4 + u * 0.8);
+        el.style.transform = `translate3d(0, ${y + descend}px, 0)`;
+      });
       raf = requestAnimationFrame(loop);
     };
-    const onMove = (e: PointerEvent) => {
-      if (e.pointerType === "touch") return;
-      mx = e.clientX / window.innerWidth - 0.5; my = e.clientY / window.innerHeight - 0.5;
-    };
-    window.addEventListener("pointermove", onMove);
+    window.addEventListener("resize", layout);
     raf = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("pointermove", onMove); };
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("resize", layout); };
   }, []);
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <img
-        ref={ref}
-        src={wave}
-        alt=""
-        className="absolute inset-0 h-full w-full object-cover"
-        style={{ mixBlendMode: "screen", willChange: "transform" }}
-      />
+    <div
+      ref={wrap}
+      aria-hidden
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+      style={{ mixBlendMode: "screen", filter: "blur(3px)" }}
+    >
+      {Array.from({ length: STRIPS }, (_, i) => (
+        <div
+          key={i}
+          className="absolute top-0 h-full"
+          style={{ backgroundImage: `url(${wave})`, backgroundRepeat: "no-repeat", willChange: "transform" }}
+        />
+      ))}
     </div>
   );
 }
