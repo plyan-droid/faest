@@ -275,14 +275,14 @@ function Index() {
           <figure className="glass reveal mt-16 grid items-center gap-8 rounded-[18px] p-8 md:grid-cols-[180px_1fr] md:p-10">
             <img src={yadah.url} alt="Yadah Wang" loading="lazy" className="h-40 w-40 rounded-full object-cover" />
             <div>
-              <blockquote className="font-serif text-xl italic text-foreground md:text-2xl">“Working with FæST has really helped us modernise our operations. Their WhatsApp and LINE AI Agent makes order tracking and supplier coordination so much easier. Our team spends less time on admin and more time giving customers the best experience possible.”</blockquote>
+              <blockquote className="font-sans text-xl font-normal leading-relaxed text-foreground md:text-2xl">“Working with FæST has really helped us modernise our operations. Their WhatsApp and LINE AI Agent makes order tracking and supplier coordination so much easier. Our team spends less time on admin and more time giving customers the best experience possible.”</blockquote>
               <figcaption className="mt-4 text-sm"><span className="text-foreground">Yadah Wang</span><span className="text-muted-foreground"> · Head of Commercial at Craveva & CTO of I Love Taimei</span></figcaption>
             </div>
           </figure>
           <div className="mt-5 grid gap-5 md:grid-cols-2">
             {QUOTES.map(([q, n, r]) => (
               <figure key={n} className="glass reveal rounded-[18px] p-6">
-                <blockquote className="font-serif text-lg italic text-foreground">“{q}”</blockquote>
+                <blockquote className="font-sans text-lg font-normal leading-relaxed text-foreground">“{q}”</blockquote>
                 <figcaption className="mt-4 text-sm"><span className="text-foreground">{n}</span><span className="text-muted-foreground"> · {r}</span></figcaption>
               </figure>
             ))}
