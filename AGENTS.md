@@ -9,4 +9,4 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Keep the decorative light stream in its own canvas component, reading palette colours from global CSS tokens; this keeps animation independent of page content and theme values.
+- Keep the decorative light wave in its own component (src/components/LightStream.tsx) using the brand still image animated by transforms; this keeps it independent of page content and matches the Faest sample exactly.
