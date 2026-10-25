@@ -49,7 +49,13 @@ export function LightStream() {
       strips.forEach((el, i) => {
         const u = i / (STRIPS - 1);
         const y = Math.sin(u * Math.PI * 2.2 - phase) * amp * (0.4 + u * 0.8);
-        el.style.transform = `translate3d(0, ${y + descend}px, 0)`;
+        // thick -> thin -> thick pulse travelling forward with scroll
+        const k = Math.sin(u * Math.PI * 3 - phase * 1.3);
+        const sy = 1 + k * 0.32;
+        const glow = 0.75 + (k + 1) * 0.25;
+        el.style.transform = `translate3d(0, ${y + descend}px, 0) scaleY(${sy})`;
+        el.style.opacity = `${Math.min(1, glow)}`;
+        el.style.filter = `brightness(${0.85 + (k + 1) * 0.2})`;
       });
       raf = requestAnimationFrame(loop);
     };
