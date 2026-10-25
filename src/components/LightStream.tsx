@@ -58,23 +58,14 @@ export function LightStream() {
         pts.push({ x: (xf + pull) * w, y: sy, f: Math.min(Math.max(xf, 0), 1) });
       }
 
-      // one filled ribbon: thin on the blue (left) side, wide on the amber side
+      // one stroked band per layer (a single stroke never stacks up on itself)
       const ribbon = (c: CanvasRenderingContext2D, width: number, dy: number) => {
-        const top: [number, number][] = [], bot: [number, number][] = [];
-        for (let i = 0; i < pts.length; i++) {
-          const p = pts[i], a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
-          if (!p || !a || !b) continue;
-          const dx = b.x - a.x, dyy = b.y - a.y, len = Math.hypot(dx, dyy) || 1;
-          const nx = -dyy / len, ny = dx / len;
-          const half = (width * (0.35 + 1.1 * p.f)) / 2;
-          top.push([p.x + nx * half, p.y + ny * half + dy]);
-          bot.push([p.x - nx * half, p.y - ny * half + dy]);
-        }
+        c.lineWidth = width;
+        c.lineCap = "round";
+        c.lineJoin = "round";
         c.beginPath();
-        top.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
-        for (let i = bot.length - 1; i >= 0; i--) { const q = bot[i]; if (q) c.lineTo(q[0], q[1]); }
-        c.closePath();
-        c.fill();
+        pts.forEach((p, i) => (i ? c.lineTo(p.x, p.y + dy) : c.moveTo(p.x, p.y + dy)));
+        c.stroke();
       };
       const line = (c: CanvasRenderingContext2D) => {
         c.beginPath();
@@ -85,7 +76,7 @@ export function LightStream() {
       // soft glow (blurred by CSS)
       gctx.clearRect(0, 0, w, h);
       gctx.globalCompositeOperation = "lighter";
-      gctx.fillStyle = grad(gctx);
+      gctx.strokeStyle = grad(gctx);
       const layers: [number, number, number][] = [
         [h * 0.36, 0.1, -h * 0.06],
         [h * 0.2, 0.18, -h * 0.02],
@@ -98,7 +89,7 @@ export function LightStream() {
       // bright core and thin highlight (lightly blurred by CSS)
       cctx.clearRect(0, 0, w, h);
       cctx.globalCompositeOperation = "lighter";
-      cctx.fillStyle = grad(cctx);
+      cctx.strokeStyle = grad(cctx);
       cctx.globalAlpha = 0.55;
       ribbon(cctx, h * 0.016, 0);
       cctx.strokeStyle = white;
