@@ -61,8 +61,10 @@ export function LightStream() {
       const stroke = (c: CanvasRenderingContext2D, s: number, width: number, dy: number) => {
         // draw in short pieces so the band is thin on the blue (left) side and wide on the amber side
         for (let i = 1; i < pts.length; i++) {
-          const [x0, y0] = pts[i - 1];
-          const [x1, y1, f] = pts[i];
+          const a = pts[i - 1], b = pts[i];
+          if (!a || !b) continue;
+          const [x0, y0] = a;
+          const [x1, y1, f] = b;
           c.lineWidth = width * s * (0.35 + 1.1 * f);
           c.beginPath();
           c.moveTo(x0 * s, (y0 + dy) * s);
