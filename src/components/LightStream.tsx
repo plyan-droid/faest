@@ -34,7 +34,7 @@ export function LightStream() {
       el.style.transform = `translate3d(${x}vw, ${y}px, 0) rotate(${tilt}deg) scale(1.08, ${1 + k * 0.18})`;
       // A seamless gradient travels over the intact image, in the same scroll
       // direction as the thickness pulse. No hue rotation or resampled strips.
-      colourLayer.style.backgroundPosition = `${s * 0.3}px 0`;
+      colourLayer.style.backgroundPosition = `${s * 0.9}px 0`;
       el.style.filter = `brightness(${1 + k * 0.12})`;
     };
 
