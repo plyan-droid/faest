@@ -127,7 +127,7 @@ function Index() {
       <main>
         <section className="mx-auto grid max-w-6xl items-center gap-14 px-6 pb-24 pt-20 lg:grid-cols-2">
           <div className="reveal">
-            <Eyebrow>AI agents for business · Singapore</Eyebrow>
+            <Eyebrow>AI agents for business</Eyebrow>
             <h1 className="text-5xl leading-[1.02] text-foreground md:text-6xl">AI agents that work <Em>for your business.</Em></h1>
             <p className="mt-6 max-w-md text-lg text-muted-foreground">Sales, marketing, customer support and property operations, automated on WhatsApp, LINE and beyond. Your agents do the chasing. Your people make the decisions.</p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -298,14 +298,14 @@ function Index() {
               <a href="mailto:hello@faest.io" className={btnPrimary}>Book a free scoping call</a>
               <a href="#contact" className={btnGhost}>Chat with us on WhatsApp</a>
             </div>
-            <p className="mt-8 font-mono text-xs text-muted-foreground">hello@faest.io · faest.io · Singapore</p>
+            <p className="mt-8 font-mono text-xs text-muted-foreground">hello@faest.io · faest.io</p>
           </div>
         </section>
       </main>
 
       <footer className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-3 px-6 py-8 font-mono text-xs text-muted-foreground md:flex-row">
-          <span>FæST · Singapore · © 2026 · Our WhatsApp AI platform: Quicksales.ai</span>
+          <span>FæST · © 2026 · Our WhatsApp AI platform: Quicksales.ai</span>
           <span className="flex flex-wrap gap-4">
             {NAV.map(([l, h]) => <a key={l} href={h} className="hover:text-foreground">{l}</a>)}
             <a href="#top" className="hover:text-foreground">Privacy policy</a>
