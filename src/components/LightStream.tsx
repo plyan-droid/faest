@@ -40,26 +40,30 @@ export function LightStream() {
       ctx.clearRect(0, 0, w, h);
       ctx.globalCompositeOperation = "lighter";
       const time = reduce ? 0 : t * 0.00018;
-      const travel = reduce ? 0 : scroll * 0.00065;
+      const travel = reduce ? 0 : scroll * 0.0012;
       const phase = time + travel;
-      const gradient = ctx.createLinearGradient(0, h * 0.7, w, h * 0.45);
-      [0, 0.43, 0.72, 1].forEach((stop, i) => {
+      const gradient = ctx.createLinearGradient(0, h * 0.65, w, h * 0.2);
+      [0.05, 0.4, 0.68, 0.95].forEach((stop, i) => {
         gradient.addColorStop(stop, colors[i] ?? style.color);
       });
       ctx.strokeStyle = gradient;
 
-      // Long, open arcs: every filament travels left-to-right, never a hairpin.
+      // Asymmetric fan: narrow blue tail mid-left, upper edge flares to the top-right.
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - h);
+      const progress = reduce ? 0 : Math.min(1, scroll / maxScroll);
+      const drift = Math.sin(progress * Math.PI * 2) * 0.07;
       const point = (u: number, offset: number, layer: number) => {
         const x = u * w;
-        const crest = Math.exp(-Math.pow((u - 0.83 - Math.sin(phase) * 0.035) / 0.33, 2));
-        const center = h * (0.73 - 0.26 * crest - 0.025 * u);
-        const breath = Math.sin(u * 5.2 + phase) * h * 0.018;
+        const flare = Math.pow(Math.max(0, u), 1.7);
+        const center = h * (0.64 + drift - 0.1 * flare + Math.sin(u * 2.4 - phase * 1.6) * 0.035);
+        const breath = Math.sin(u * 5.2 + phase * 2) * h * 0.012;
         const influence = Math.exp(-Math.pow((u - smx) / 0.22, 2));
         const cursor = reduce ? 0 : influence * (smy - 0.5) * h * 0.065;
-        const width = Math.min(h * 0.095, 85) * (0.16 + 0.84 * crest);
-        const twist = Math.sin(u * 3.1 + phase * 0.45) * 0.22;
-        const refraction = Math.sin(u * 9 + offset * 4 + phase) * 2.4;
-        return [x, center + breath + cursor + offset * width * (1 + twist) + refraction + layer * (h * 0.035 * Math.sin(u * 4 + phase * 0.6) - h * 0.035)];
+        const spread = h * (0.012 + 0.5 * flare);
+        const side = offset < 0 ? 1 : 0.32;
+        const twist = Math.sin(u * 3.1 + phase * 0.8) * 0.18;
+        const refraction = Math.sin(u * 9 + offset * 4 + phase * 2) * 2.4;
+        return [x, center + breath + cursor + offset * side * spread * (1 + twist) + refraction + layer * (h * 0.03 * Math.sin(u * 4 + phase) - h * 0.03)];
       };
       const trace = (offset: number, layer: number) => {
         ctx.beginPath();
