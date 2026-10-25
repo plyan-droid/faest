@@ -48,58 +48,50 @@ export function LightStream() {
       });
       ctx.strokeStyle = gradient;
 
-      // Asymmetric fan: narrow blue tail mid-left, upper edge flares to the top-right.
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - h);
-      const progress = reduce ? 0 : Math.min(1, scroll / maxScroll);
-      const drift = Math.sin(progress * Math.PI * 2) * 0.07;
-      const point = (u: number, offset: number, layer: number) => {
-        const x = u * w;
-        const flare = Math.pow(Math.max(0, u), 1.7);
-        const center = h * (0.64 + drift - 0.1 * flare + Math.sin(u * 2.4 - phase * 1.6) * 0.035);
-        const breath = Math.sin(u * 5.2 + phase * 2) * h * 0.012;
-        const influence = Math.exp(-Math.pow((u - smx) / 0.22, 2));
-        const cursor = reduce ? 0 : influence * (smy - 0.5) * h * 0.065;
-        const spread = h * (0.012 + 0.5 * flare);
-        const side = offset < 0 ? 1 : 0.32;
-        const twist = Math.sin(u * 3.1 + phase * 0.8) * 0.18;
-        const refraction = Math.sin(u * 9 + offset * 4 + phase * 2) * 2.4;
-        return [x, center + breath + cursor + offset * side * spread * (1 + twist) + refraction + layer * (h * 0.03 * Math.sin(u * 4 + phase) - h * 0.03)];
+      // One soft S-shaped light wave: filled glowing bands, no visible strands.
+      const spine = (u: number) => {
+        const s = Math.sin(u * Math.PI * 1.5 - 0.6 + phase);
+        const influence = Math.exp(-Math.pow((u - smx) / 0.25, 2));
+        const cursor = reduce ? 0 : influence * (smy - 0.5) * h * 0.06;
+        return h * (0.55 - 0.26 * s) + Math.sin(u * 4 + time * 3) * h * 0.012 + cursor;
       };
-      const trace = (offset: number, layer: number) => {
+      const thickness = (u: number) => h * (0.035 + 0.11 * Math.pow(Math.max(0, u), 1.5));
+      const band = (scale: number, shift: number) => {
+        const N = 90;
         ctx.beginPath();
-        for (let i = 0; i <= 112; i++) {
-          const [x, y] = point(-0.08 + i / 112 * 1.16, offset, layer);
-          if (x === undefined || y === undefined) continue;
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        for (let i = 0; i <= N; i++) {
+          const u = -0.1 + (i / N) * 1.2;
+          ctx.lineTo(u * w, spine(u) - thickness(u) * scale + shift * thickness(u));
         }
+        for (let i = N; i >= 0; i--) {
+          const u = -0.1 + (i / N) * 1.2;
+          ctx.lineTo(u * w, spine(u) + thickness(u) * scale * 0.45 + shift * thickness(u));
+        }
+        ctx.closePath();
       };
-
-      // A translucent body and an echo layer give the fine lines glass-like depth.
-      for (let layer = 1; layer >= 0; layer--) {
-        ctx.filter = "blur(10px)";
-        ctx.globalAlpha = layer ? 0.006 : 0.012;
-        ctx.lineWidth = 14;
-        for (let i = 0; i < 32; i++) {
-          trace((i / 31 - 0.5) * 2, layer);
-          ctx.stroke();
-        }
-        ctx.filter = "none";
-        ctx.lineWidth = 0.65;
-        for (let i = 0; i < 160; i++) {
-          const offset = (i / 159 - 0.5) * 2;
-          const falloff = Math.pow(1 - Math.abs(offset), 1.8);
-          ctx.globalAlpha = (layer ? 0.012 : 0.025) + falloff * (layer ? 0.028 : 0.065);
-          trace(offset, layer);
-          ctx.stroke();
-        }
-        // Restrained polished reflections, rather than bright wireframe edges.
-        ctx.strokeStyle = style.getPropertyValue("--foreground").trim();
-        ctx.globalAlpha = layer ? 0.025 : 0.1;
-        ctx.lineWidth = 0.8;
-        trace(-0.68, layer);
-        ctx.stroke();
-        ctx.strokeStyle = gradient;
+      ctx.fillStyle = gradient;
+      // Wide outer haze, mid glow, then a bright glassy core.
+      const passes: [number, number, number, number][] = [
+        [2.2, 60, 0.18, 0], [1.3, 30, 0.28, 0.1], [0.7, 14, 0.4, 0], [0.25, 5, 0.7, -0.15],
+      ];
+      for (const [scale, blur, alpha, shift] of passes) {
+        ctx.filter = `blur(${blur}px)`;
+        ctx.globalAlpha = alpha;
+        band(scale, shift);
+        ctx.fill();
       }
+      // Thin specular highlight along the top edge.
+      ctx.filter = "blur(2px)";
+      ctx.strokeStyle = style.getPropertyValue("--foreground").trim();
+      ctx.globalAlpha = 0.18;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      for (let i = 0; i <= 90; i++) {
+        const u = -0.1 + (i / 90) * 1.2;
+        ctx.lineTo(u * w, spine(u) - thickness(u) * 0.35);
+      }
+      ctx.stroke();
+      ctx.filter = "none";
       ctx.globalAlpha = 1;
     };
     const loop = (t: number) => {
