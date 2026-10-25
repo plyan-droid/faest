@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep the decorative light wave in its own component (src/components/LightStream.tsx) using the brand still image animated by transforms; this keeps it independent of page content and matches the Faest sample exactly.
+- Recolour the intact light-wave image with a seamless, scroll-translated CSS colour-blend layer using brand tokens; this makes colours travel without strip seams or hue-rotation palette drift.
