@@ -46,13 +46,13 @@ const btnGhost = "glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 
 const POINTS = [
   ["Replies instantly", "Answers in seconds and remembers past conversations, even weeks later. Knows when to hand off to a real person instead of guessing."],
   ["Real-time AI business intelligence", "Turns every conversation into clear numbers: meetings booked, deals closed, issues raised. You see what's working, not just how many messages went out."],
-  ["Works where your customers already are", "Runs inside WhatsApp, Instagram and Messenger, and gets smarter from every chat."],
+  ["Works where your customers already are", "Runs inside WhatsApp, LINE, Kakao, Instagram and Messenger, and gets smarter from every chat."],
 ];
 const SOLUTIONS = [
   ["Content Gen & Marketing AI", "Create images, videos and copy from one prompt, then schedule and measure them in one place.", "E-commerce, agencies, F&B, retail, media"],
   ["AI Creative Studio", "A guided image studio. Set the look, add references, pick from multiple AI models, and generate.", "Marketing teams, creative agencies, product visuals"],
   ["Customer Support AI", "24/7 answers on WhatsApp, with smart handover to your team when a person is needed.", "Enterprise, travel, finance"],
-  ["AI Chat for Operations", "Finance and supply chain agents inside chat. Order, reconcile and get answers without opening another app.", "Distributors, F&B, retail groups"],
+  ["AI Chat for Operations", "Finance and supply chain agents inside chat. Order, reconcile and get answers on WhatsApp, LINE or Kakao without opening another app.", "Distributors, F&B, retail groups"],
   ["Sales AI Suite", "3-way scheduling plus rental and sale deals run end to end on WhatsApp.", "Property, car dealers, recruitment, renovation"],
   ["Property Intelligence", "Search every listing across your agency in chat. Find the unit and the agent who holds it.", "Property agencies"],
   ["Rental Platform", "An Airbnb-style platform for long-term rentals. Tenants find, apply and pay in one place.", "Landlords, property managers"],
@@ -127,7 +127,7 @@ function Index() {
           <div className="reveal">
             <Eyebrow>AI agents for business · Singapore</Eyebrow>
             <h1 className="text-5xl leading-[1.02] text-foreground md:text-6xl">AI agents that work <Em>for your business.</Em></h1>
-            <p className="mt-6 max-w-md text-lg text-muted-foreground">Sales, marketing, customer support and property operations, automated on WhatsApp and beyond. Your agents do the chasing. Your people make the decisions.</p>
+            <p className="mt-6 max-w-md text-lg text-muted-foreground">Sales, marketing, customer support and property operations, automated on WhatsApp, LINE and beyond. Your agents do the chasing. Your people make the decisions.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#contact" className={btnPrimary}>Book a free scoping call</a>
               <a href="#story" className={btnGhost}><svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><path d="M0 0l10 6-10 6z" /></svg>Watch a demo</a>
@@ -135,6 +135,25 @@ function Index() {
             <p className="mt-6 font-mono text-xs text-muted-foreground">Not sure which solution fits? We'll scope it with you. No commitment required.</p>
           </div>
           <div className="reveal"><StudioPanel /></div>
+        </section>
+
+        <AwardsStrip />
+        <PartnerMarquee />
+
+        <section className="mx-auto max-w-6xl px-6 py-24">
+          <div className="reveal max-w-2xl">
+            <Eyebrow>How it works</Eyebrow>
+            <h2 className="text-4xl text-foreground md:text-5xl">From business intent to a working process <Em>in 3 steps.</Em></h2>
+          </div>
+          <div className="mt-14 grid gap-5 md:grid-cols-3">
+            {HOW.map(([t, d], i) => (
+              <article key={t} className="glass reveal rounded-[18px] p-6" style={{ transitionDelay: `${i * 120}ms` }}>
+                <p className="font-mono text-xs text-primary">Step 0{i + 1}</p>
+                <h3 className="mt-3 text-2xl text-foreground">{t}</h3>
+                <p className="mt-3 text-sm text-muted-foreground">{d}</p>
+              </article>
+            ))}
+          </div>
         </section>
 
         <section className="mx-auto max-w-6xl px-6 py-24">
@@ -199,6 +218,22 @@ function Index() {
           <p className="reveal mt-10 text-sm text-muted-foreground"><span className="text-foreground">Connects to what you already run: </span>{CONNECTS}.</p>
         </section>
 
+        <section className="mx-auto max-w-6xl px-6 py-24">
+          <div className="reveal max-w-2xl">
+            <Eyebrow>Why teams pick Morpheus</Eyebrow>
+            <h2 className="text-4xl text-foreground md:text-5xl">The infrastructure for <Em>serious AI.</Em></h2>
+            <p className="mt-5 text-muted-foreground">Built for teams that need AI to move real work forward with clarity and control.</p>
+          </div>
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {PICK.map(([t, d]) => (
+              <article key={t} className="glass reveal rounded-[18px] p-6">
+                <h3 className="text-xl text-foreground">{t}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{d}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section id="industries" className="mx-auto max-w-6xl px-6 py-24">
           <div className="reveal max-w-2xl">
             <Eyebrow>Industries we serve</Eyebrow>
@@ -232,7 +267,14 @@ function Index() {
               </article>
             ))}
           </div>
-          <div className="mt-16 grid gap-5 md:grid-cols-2">
+          <figure className="glass reveal mt-16 grid items-center gap-8 rounded-[18px] p-8 md:grid-cols-[180px_1fr] md:p-10">
+            <img src={yadah.url} alt="Yadah Wang" loading="lazy" className="h-40 w-40 rounded-full object-cover" />
+            <div>
+              <blockquote className="font-serif text-xl italic text-foreground md:text-2xl">“Working with Morpheus Labs has really helped us modernise our operations. Their WhatsApp and LINE AI Agent makes order tracking and supplier coordination so much easier. Our team spends less time on admin and more time giving customers the best experience possible.”</blockquote>
+              <figcaption className="mt-4 text-sm"><span className="text-foreground">Yadah Wang</span><span className="text-muted-foreground"> · Head of Commercial at Craveva & CTO of I Love Taimei</span></figcaption>
+            </div>
+          </figure>
+          <div className="mt-5 grid gap-5 md:grid-cols-2">
             {QUOTES.map(([q, n, r]) => (
               <figure key={n} className="glass reveal rounded-[18px] p-6">
                 <blockquote className="font-serif text-lg italic text-foreground">“{q}”</blockquote>
