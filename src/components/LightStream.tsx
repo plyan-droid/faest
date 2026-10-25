@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import wave from "@/assets/light-wave.jpg";
 
-const STRIPS = 48;
+const STRIPS = 160;
 
 /**
  * The Faest light wave, rendered from a still matching the brand sample.
@@ -22,7 +22,7 @@ export function LightStream() {
     const layout = () => {
       const w = window.innerWidth, h = window.innerHeight;
       // cover sizing, slightly oversized so ripples never reveal edges
-      const bh = Math.max(h * 1.25, (w * 1.1) / ar), bw = bh * ar;
+      const bh = Math.max(h * 1.6, (w * 1.1) / ar), bw = bh * ar;
       const ox = (w - bw) / 2, oy = (h - bh) / 2;
       const sw = w / STRIPS;
       strips.forEach((el, i) => {
@@ -44,8 +44,8 @@ export function LightStream() {
       const prog = s / max;
       // phase advances with scroll (and a slow idle crawl) => ripple moves forward
       const phase = s * 0.006 + (reduce ? 0 : t * 0.0006);
-      const amp = h * 0.06;
-      const descend = (prog - 0.15) * h * 0.5;
+      const amp = h * 0.045;
+      const descend = (prog - 0.15) * h * 0.25;
       strips.forEach((el, i) => {
         const u = i / (STRIPS - 1);
         const y = Math.sin(u * Math.PI * 2.2 - phase) * amp * (0.4 + u * 0.8);
