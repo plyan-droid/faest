@@ -298,7 +298,7 @@ function Index() {
               <a href="mailto:support@faest.si" className={btnPrimary}>Book a free scoping call</a>
               <a href="#contact" className={btnGhost}>Chat with us on WhatsApp</a>
             </div>
-            <p className="mt-8 font-mono text-xs text-muted-foreground">support@faest.si · faest.io</p>
+            <p className="mt-8 font-mono text-xs text-muted-foreground">support@faest.si · faest.si</p>
           </div>
         </section>
       </main>
