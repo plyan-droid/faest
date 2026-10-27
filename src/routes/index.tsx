@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { LightStream } from "@/components/LightStream";
 import { StudioPanel } from "@/components/StudioPanel";
+import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { AwardsStrip, PartnerMarquee } from "@/components/TrustStrips";
 import yadah from "@/assets/logos/yadah-wang.png.asset.json";
 import wordmark from "@/assets/faest-wordmark-t.png.asset.json";
@@ -24,9 +25,9 @@ const PICK = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "FæST | AI Agents for Business in Singapore" },
-      { name: "description", content: "AI agents that handle sales, marketing, customer support and property operations on WhatsApp and beyond. Built in Singapore. Live in days, not months." },
-      { property: "og:title", content: "FæST | AI Agents for Business in Singapore" },
+      { title: "FæST | AI Agents for Business" },
+      { name: "description", content: "AI agents that handle sales, marketing, customer support and property operations on WhatsApp and beyond. Live in days, not months." },
+      { property: "og:title", content: "FæST | AI Agents for Business" },
       { property: "og:description", content: "AI agents that handle sales, marketing, customer support and property operations on WhatsApp and beyond." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -312,6 +313,7 @@ function Index() {
           </span>
         </div>
       </footer>
+      <WhatsAppFloat />
     </div>
   );
 }
