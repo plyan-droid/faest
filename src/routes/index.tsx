@@ -4,6 +4,7 @@ import { LightStream } from "@/components/LightStream";
 import { StudioPanel } from "@/components/StudioPanel";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { AwardsStrip, PartnerMarquee } from "@/components/TrustStrips";
+import charlton from "@/assets/logos/charlton-kwan.png.asset.json";
 import wordmark from "@/assets/faest-wordmark-t.png.asset.json";
 import { SolutionThumbnail } from "@/components/SolutionThumbnail";
 
@@ -272,7 +273,7 @@ function Index() {
             ))}
           </div>
           <figure className="glass reveal mt-16 grid items-center gap-8 rounded-[18px] p-8 md:grid-cols-[180px_1fr] md:p-10">
-            <div className="from-brand to-teal flex h-40 w-40 items-center justify-center rounded-full bg-gradient-to-br font-sans text-5xl font-medium text-primary-foreground">CK</div>
+            <img src={charlton.url} alt="Charlton Kwan" loading="lazy" className="h-40 w-40 rounded-full object-cover" />
             <div>
               <blockquote className="font-sans text-xl font-normal leading-relaxed text-foreground md:text-2xl">“The AI-powered Event Scheduler has transformed the way we work by eliminating operational pain points we've struggled with for years. It frees up our time to focus on higher-value tasks, improve efficiency, and ultimately deliver happier customers.”</blockquote>
               <figcaption className="mt-4 text-sm"><span className="text-foreground">Charlton Kwan</span><span className="text-muted-foreground"> · Head of Sales, Marine Division, ST Engineering</span></figcaption>
