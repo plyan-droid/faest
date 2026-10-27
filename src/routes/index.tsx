@@ -91,6 +91,8 @@ const RESULTS = [
   ["Ascentis", "AI-driven customer engagement", "Our AI built into Ascentis products, anticipating client needs, personalising interactions and speeding up replies."],
 ];
 const QUOTES = [
+  ["The AI-powered Event Scheduler has transformed the way we work by eliminating operational pain points we've struggled with for years. It frees up our time to focus on higher-value tasks, improve efficiency, and ultimately deliver happier customers.", "Charlton Kwan", "Head of Sales, Marine Division, ST Engineering"],
+  ["Working with FæST has really helped us modernise our operations. Their WhatsApp and LINE AI Agent makes order tracking and supplier coordination so much easier. Our team spends less time on admin and more time giving customers the best experience possible.", "Yadah Wang", "Head of Commercial at Craveva"],
   ["With FæST, Huawei is well poised to offer a suite of offerings and tools to companies globally who wish to adopt AI technology into their inventory or system.", "Daniel Zhou", "President of Latin America and the Caribbean, Huawei"],
   ["The search for the right partner was paramount to ensure the quality of training received by our attendees are up to date. With FæST, we are able to bridge the gap between tech and non-tech users by using their platform.", "Thomas Yeoh", "Director for Corporate Development, PhillipCapital"],
 ];
