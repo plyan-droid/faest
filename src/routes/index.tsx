@@ -92,8 +92,6 @@ const RESULTS = [
 ];
 const QUOTES = [
   ["The AI-powered Event Scheduler has transformed the way we work by eliminating operational pain points we've struggled with for years. It frees up our time to focus on higher-value tasks, improve efficiency, and ultimately deliver happier customers.", "Charlton Kwan", "Head of Sales, Marine Division, ST Engineering"],
-  ["By leveraging FæST's AI suite, we're able to focus more on product innovation while significantly shortening our time to market. At the same time, we've reduced development costs by up to 90%.", "Anson Tan", "Country Head, Viu International Ltd / PCCW"],
-  ["With FæST, Huawei is well poised to offer a suite of offerings and tools to companies globally who wish to adopt AI technology into their inventory or system.", "Daniel Zhou", "President of Latin America and the Caribbean, Huawei"],
   ["The search for the right partner was paramount to ensure the quality of training received by our attendees are up to date. With FæST, we are able to bridge the gap between tech and non-tech users by using their platform.", "Thomas Yeoh", "Director for Corporate Development, PhillipCapital"],
 ];
 const NAV = [["Solutions", "#solutions"], ["Industries", "#industries"], ["Results", "#results"], ["Contact", "#contact"]];
