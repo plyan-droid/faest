@@ -4,7 +4,6 @@ import { LightStream } from "@/components/LightStream";
 import { StudioPanel } from "@/components/StudioPanel";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { AwardsStrip, PartnerMarquee } from "@/components/TrustStrips";
-import yadah from "@/assets/logos/yadah-wang.png.asset.json";
 import wordmark from "@/assets/faest-wordmark-t.png.asset.json";
 import { SolutionThumbnail } from "@/components/SolutionThumbnail";
 
