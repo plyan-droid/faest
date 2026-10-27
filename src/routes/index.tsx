@@ -276,7 +276,7 @@ function Index() {
             <img src={yadah.url} alt="Yadah Wang" loading="lazy" className="h-40 w-40 rounded-full object-cover" />
             <div>
               <blockquote className="font-sans text-xl font-normal leading-relaxed text-foreground md:text-2xl">“Working with FæST has really helped us modernise our operations. Their WhatsApp and LINE AI Agent makes order tracking and supplier coordination so much easier. Our team spends less time on admin and more time giving customers the best experience possible.”</blockquote>
-              <figcaption className="mt-4 text-sm"><span className="text-foreground">Yadah Wang</span><span className="text-muted-foreground"> · Head of Commercial at Craveva & CTO of I Love Taimei</span></figcaption>
+              <figcaption className="mt-4 text-sm"><span className="text-foreground">Yadah Wang</span><span className="text-muted-foreground"> · Head of Commercial at Craveva</span></figcaption>
             </div>
           </figure>
           <div className="mt-5 grid gap-5 md:grid-cols-2">
@@ -295,10 +295,10 @@ function Index() {
             <h2 className="text-5xl text-foreground md:text-6xl">Let's build your <Em>AI workforce.</Em></h2>
             <p className="mx-auto mt-6 max-w-xl text-muted-foreground">Tell us the task that eats the most of your team's time. We'll show you what an agent can take off their plate. No commitment required.</p>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
-              <a href="mailto:hello@faest.io" className={btnPrimary}>Book a free scoping call</a>
+              <a href="mailto:support@faest.si" className={btnPrimary}>Book a free scoping call</a>
               <a href="#contact" className={btnGhost}>Chat with us on WhatsApp</a>
             </div>
-            <p className="mt-8 font-mono text-xs text-muted-foreground">hello@faest.io · faest.io</p>
+            <p className="mt-8 font-mono text-xs text-muted-foreground">support@faest.si · faest.io</p>
           </div>
         </section>
       </main>
