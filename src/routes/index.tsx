@@ -274,10 +274,10 @@ function Index() {
             ))}
           </div>
           <figure className="glass reveal mt-16 grid items-center gap-8 rounded-[18px] p-8 md:grid-cols-[180px_1fr] md:p-10">
-            <img src={yadah.url} alt="Yadah Wang" loading="lazy" className="h-40 w-40 rounded-full object-cover" />
+            <div className="from-brand to-teal flex h-40 w-40 items-center justify-center rounded-full bg-gradient-to-br font-sans text-5xl font-medium text-primary-foreground">AT</div>
             <div>
-              <blockquote className="font-sans text-xl font-normal leading-relaxed text-foreground md:text-2xl">“Working with FæST has really helped us modernise our operations. Their WhatsApp and LINE AI Agent makes order tracking and supplier coordination so much easier. Our team spends less time on admin and more time giving customers the best experience possible.”</blockquote>
-              <figcaption className="mt-4 text-sm"><span className="text-foreground">Yadah Wang</span><span className="text-muted-foreground"> · Head of Commercial at Craveva</span></figcaption>
+              <blockquote className="font-sans text-xl font-normal leading-relaxed text-foreground md:text-2xl">“By leveraging FæST's AI suite, we're able to focus more on product innovation while significantly shortening our time to market. At the same time, we've reduced development costs by up to 90%.”</blockquote>
+              <figcaption className="mt-4 text-sm"><span className="text-foreground">Anson Tan</span><span className="text-muted-foreground"> · Country Head, Viu International Ltd / PCCW</span></figcaption>
             </div>
           </figure>
           <div className="mt-5 grid gap-5 md:grid-cols-2">
