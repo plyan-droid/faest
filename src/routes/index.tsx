@@ -132,7 +132,6 @@ function Index() {
             <p className="mt-6 max-w-md text-lg text-muted-foreground">Sales, marketing, customer support and property operations, automated on WhatsApp, LINE and beyond. Your agents do the chasing. Your people make the decisions.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#contact" className={btnPrimary}>Book a free scoping call</a>
-              <a href="#story" className={btnGhost}><svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><path d="M0 0l10 6-10 6z" /></svg>Watch a demo</a>
             </div>
             <p className="mt-6 font-mono text-xs text-muted-foreground">Not sure which solution fits? We'll scope it with you. No commitment required.</p>
           </div>
