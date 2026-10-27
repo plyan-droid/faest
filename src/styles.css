@@ -175,3 +175,9 @@ body { font-family: var(--font-sans); }
   mix-blend-mode: color;
   will-change: background-position;
 }
+
+/* WhatsApp float button — official WhatsApp green, intentional brand colour */
+.whatsapp-fab {
+  background: #25d366;
+  color: #fff;
+}
