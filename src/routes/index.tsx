@@ -25,7 +25,7 @@ const PICK = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "FæST | AI Agents for Business in Singapore" },
+      { title: "FæST | AI Agents for Business" },
       { name: "description", content: "AI agents that handle sales, marketing, customer support and property operations on WhatsApp and beyond. Live in days, not months." },
       { property: "og:title", content: "FæST | AI Agents for Business" },
       { property: "og:description", content: "AI agents that handle sales, marketing, customer support and property operations on WhatsApp and beyond." },
@@ -313,6 +313,7 @@ function Index() {
           </span>
         </div>
       </footer>
+      <WhatsAppFloat />
     </div>
   );
 }
