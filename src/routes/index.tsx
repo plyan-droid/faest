@@ -25,9 +25,9 @@ const PICK = [
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "FæST | AI Agents for Business" },
+      { title: "FæST | Superintelligence for Business" },
       { name: "description", content: "AI agents that handle sales, marketing, customer support and property operations on WhatsApp and beyond. Live in days, not months." },
-      { property: "og:title", content: "FæST | AI Agents for Business" },
+      { property: "og:title", content: "FæST | Superintelligence for Business" },
       { property: "og:description", content: "AI agents that handle sales, marketing, customer support and property operations on WhatsApp and beyond." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -127,8 +127,8 @@ function Index() {
       <main>
         <section className="mx-auto grid max-w-6xl items-center gap-14 px-6 pb-24 pt-20 lg:grid-cols-2">
           <div className="reveal">
-            <Eyebrow>AI agents for business</Eyebrow>
-            <h1 className="text-5xl leading-[1.02] text-foreground md:text-6xl">AI agents that work <Em>for your business.</Em></h1>
+            <Eyebrow>Superintelligence for business</Eyebrow>
+            <h1 className="text-5xl leading-[1.02] text-foreground md:text-6xl">Superintelligence that works <Em>for your business.</Em></h1>
             <p className="mt-6 max-w-md text-lg text-muted-foreground">Sales, marketing, customer support and property operations, automated on WhatsApp, LINE and beyond. Your agents do the chasing. Your people make the decisions.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href="#contact" className={btnPrimary}>Book a free scoping call</a>
