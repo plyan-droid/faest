@@ -1,5 +1,5 @@
-// WhatsApp float button. Replace the placeholder number below with the real one.
-const WA_NUMBER = "6581234567"; // placeholder — needs the real FæST WhatsApp number
+// WhatsApp float button.
+const WA_NUMBER = "6587718834";
 const WA_TEXT = encodeURIComponent("Hi FæST, I'd like to find out more about your AI agents.");
 
 export function WhatsAppFloat() {
