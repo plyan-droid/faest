@@ -160,7 +160,7 @@ function Index() {
         <section className="mx-auto max-w-6xl px-6 py-24">
           <div className="reveal max-w-2xl">
             <Eyebrow>Conversations that create opportunities</Eyebrow>
-            <h2 className="text-4xl text-foreground md:text-5xl">Most SI just answers messages. <Em>Ours learns what actually helps.</Em></h2>
+            <h2 className="text-4xl text-foreground md:text-5xl">Most AI just answers messages. <Em>Ours learns what actually helps.</Em></h2>
             <p className="mt-5 text-muted-foreground">Our agents get better with every conversation. They remember context, act on it, and show you what's working.</p>
           </div>
           <div className="mt-14 grid gap-5 md:grid-cols-3">
