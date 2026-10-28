@@ -4,8 +4,8 @@ type Node = { id: number; title: string; sub: string; tag: string; x: number; y:
 
 const INITIAL: Node[] = [
   { id: 1, title: "Customer asks on WhatsApp", sub: "\u201cCan I view the unit on Saturday?\u201d", tag: "TRIGGER", x: 12, y: 14 },
-  { id: 2, title: "Checks availability", sub: "agent + landlord calendars", tag: "AI", x: 210, y: 72 },
-  { id: 3, title: "Proposes best slots", sub: "3 options sent", tag: "AI", x: 12, y: 132 },
+  { id: 2, title: "Checks availability", sub: "agent + landlord calendars", tag: "SI", x: 210, y: 72 },
+  { id: 3, title: "Proposes best slots", sub: "3 options sent", tag: "SI", x: 12, y: 132 },
   { id: 4, title: "Staff approves", sub: "one tap", tag: "WAIT", x: 210, y: 192 },
   { id: 5, title: "Confirms & reminds", sub: "all 3 parties", tag: "DONE", x: 12, y: 250 },
 ];

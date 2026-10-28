@@ -1,6 +1,6 @@
 // WhatsApp float button.
 const WA_NUMBER = "6587718834";
-const WA_TEXT = encodeURIComponent("Hi FæST, I'd like to find out more about your AI agents.");
+const WA_TEXT = encodeURIComponent("Hi FæST, I'd like to find out more about your Superintelligence.");
 
 export function WhatsAppFloat() {
   return (

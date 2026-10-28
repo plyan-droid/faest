@@ -19,7 +19,7 @@ const PICK = [
   ["Review before launch", "Inspect generated steps, adjust the logic, and approve a workflow before it goes live."],
   ["Built for operations", "Turn repeatable business processes into visible workflows your team can understand and improve."],
   ["Flexible by design", "Start from your business intent and shape each workflow around the tools and decisions involved."],
-  ["Human-in-the-loop", "Approval gates, escalation rules, real-time monitoring. AI augments your team, never replaces oversight."],
+  ["Human-in-the-loop", "Approval gates, escalation rules, real-time monitoring. SI augments your team, never replaces oversight."],
 ];
 
 export const Route = createFileRoute("/")({
@@ -48,20 +48,20 @@ const btnGhost = "glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 
 
 const POINTS = [
   ["Replies instantly", "Answers in seconds and remembers past conversations, even weeks later. Knows when to hand off to a real person instead of guessing."],
-  ["Real-time AI business intelligence", "Turns every conversation into clear numbers: meetings booked, deals closed, issues raised. You see what's working, not just how many messages went out."],
+  ["Real-time SI business intelligence", "Turns every conversation into clear numbers: meetings booked, deals closed, issues raised. You see what's working, not just how many messages went out."],
   ["Works where your customers already are", "Runs inside WhatsApp, LINE, Kakao, Instagram and Messenger, and gets smarter from every chat."],
 ];
 const SOLUTIONS = [
-  ["Content Gen & Marketing AI", "Create images, videos and copy from one prompt, then schedule and measure them in one place.", "E-commerce, agencies, F&B, retail, media"],
-  ["AI Creative Studio", "A guided image studio. Set the look, add references, pick from multiple AI models, and generate.", "Marketing teams, creative agencies, product visuals"],
-  ["Customer Support AI", "24/7 answers on WhatsApp, with smart handover to your team when a person is needed.", "Enterprise, travel, finance"],
-  ["AI Chat for Operations", "Finance and supply chain agents inside chat. Order, reconcile and get answers on WhatsApp, LINE or Kakao without opening another app.", "Distributors, F&B, retail groups"],
-  ["Sales AI Suite", "3-way scheduling plus rental and sale deals run end to end on WhatsApp.", "Property, car dealers, recruitment, renovation"],
+  ["Content Gen & Marketing SI", "Create images, videos and copy from one prompt, then schedule and measure them in one place.", "E-commerce, agencies, F&B, retail, media"],
+  ["SI Creative Studio", "A guided image studio. Set the look, add references, pick from multiple SI models, and generate.", "Marketing teams, creative agencies, product visuals"],
+  ["Customer Support SI", "24/7 answers on WhatsApp, with smart handover to your team when a person is needed.", "Enterprise, travel, finance"],
+  ["SI Chat for Operations", "Finance and supply chain agents inside chat. Order, reconcile and get answers on WhatsApp, LINE or Kakao without opening another app.", "Distributors, F&B, retail groups"],
+  ["Sales SI Suite", "3-way scheduling plus rental and sale deals run end to end on WhatsApp.", "Property, car dealers, recruitment, renovation"],
   ["Property Intelligence", "Search every listing across your agency in chat. Find the unit and the agent who holds it.", "Property agencies"],
   ["Rental Platform", "An Airbnb-style platform for long-term rentals. Tenants find, apply and pay in one place.", "Landlords, property managers"],
-  ["Property Management AI", "One branded app for residents, managers, security and technicians, with agents that do the work.", "Condos, estates, managing agents"],
-  ["Mall Management AI", "Tenants, shoppers and your ops team on one record. Agents do the chasing.", "Malls, retail centres"],
-  ["Training Management AI", "The full training lifecycle, from enquiry to certificate. Singapore-ready.", "Training providers, academies"],
+  ["Property Management SI", "One branded app for residents, managers, security and technicians, with agents that do the work.", "Condos, estates, managing agents"],
+  ["Mall Management SI", "Tenants, shoppers and your ops team on one record. Agents do the chasing.", "Malls, retail centres"],
+  ["Training Management SI", "The full training lifecycle, from enquiry to certificate. Singapore-ready.", "Training providers, academies"],
 ];
 const TIMELINE = [
   ["14:15", "It notices", "The escalator reports its own fault.", "Sense"],
@@ -88,11 +88,11 @@ const INDUSTRIES = [
 const RESULTS = [
   ["PwC Singapore", "Smart compliance system", "Automated internal declarations of employee share trading."],
   ["NCS", "Micropayments for DBS", "A blockchain-based micropayment solution, built with NCS."],
-  ["Ascentis", "AI-driven customer engagement", "Our AI built into Ascentis products, anticipating client needs, personalising interactions and speeding up replies."],
+  ["Ascentis", "SI-driven customer engagement", "Our SI built into Ascentis products, anticipating client needs, personalising interactions and speeding up replies."],
 ];
 const QUOTES = [
-  ["By leveraging FæST's AI suite, we're able to focus more on product innovation while significantly shortening our time to market. At the same time, we've reduced development costs by up to 90%.", "Anson Tan", "Country Head, Viu International Ltd / PCCW"],
-  ["With FæST, Huawei is well poised to offer a suite of offerings and tools to companies globally who wish to adopt AI technology into their inventory or system.", "Daniel Zhou", "President of Latin America and the Caribbean, Huawei"],
+  ["By leveraging FæST's SI suite, we're able to focus more on product innovation while significantly shortening our time to market. At the same time, we've reduced development costs by up to 90%.", "Anson Tan", "Country Head, Viu International Ltd / PCCW"],
+  ["With FæST, Huawei is well poised to offer a suite of offerings and tools to companies globally who wish to adopt SI technology into their inventory or system.", "Daniel Zhou", "President of Latin America and the Caribbean, Huawei"],
   ["The search for the right partner was paramount to ensure the quality of training received by our attendees are up to date. With FæST, we are able to bridge the gap between tech and non-tech users by using their platform.", "Thomas Yeoh", "Director for Corporate Development, PhillipCapital"],
 ];
 const NAV = [["Solutions", "#solutions"], ["Industries", "#industries"], ["Results", "#results"], ["Contact", "#contact"]];
@@ -160,7 +160,7 @@ function Index() {
         <section className="mx-auto max-w-6xl px-6 py-24">
           <div className="reveal max-w-2xl">
             <Eyebrow>Conversations that create opportunities</Eyebrow>
-            <h2 className="text-4xl text-foreground md:text-5xl">Most AI just answers messages. <Em>Ours learns what actually helps.</Em></h2>
+            <h2 className="text-4xl text-foreground md:text-5xl">Most SI just answers messages. <Em>Ours learns what actually helps.</Em></h2>
             <p className="mt-5 text-muted-foreground">Our agents get better with every conversation. They remember context, act on it, and show you what's working.</p>
           </div>
           <div className="mt-14 grid gap-5 md:grid-cols-3">
@@ -177,7 +177,7 @@ function Index() {
         <section id="solutions" className="mx-auto max-w-6xl px-6 py-24">
           <div className="reveal max-w-2xl">
             <Eyebrow>Our solutions</Eyebrow>
-            <h2 className="text-4xl text-foreground md:text-5xl">10 AI solutions. <Em>One platform.</Em></h2>
+            <h2 className="text-4xl text-foreground md:text-5xl">10 SI solutions. <Em>One platform.</Em></h2>
             <p className="mt-5 text-muted-foreground">Each one can run on its own or together. Start with the problem that costs you the most time.</p>
           </div>
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -200,7 +200,7 @@ function Index() {
           <div className="reveal max-w-2xl">
             <Eyebrow>One incident, start to finish</Eyebrow>
             <h2 className="text-4xl text-foreground md:text-5xl">Saturday, 2:15pm. <Em>An escalator stops.</Em></h2>
-            <p className="mt-5 text-muted-foreground">Here's how our Mall Management AI handles it, with only one human decision in the chain.</p>
+            <p className="mt-5 text-muted-foreground">Here's how our Mall Management SI handles it, with only one human decision in the chain.</p>
           </div>
           <ol className="mt-14 space-y-4 border-l border-border pl-6">
             {TIMELINE.map(([t, s, d, st]) => (
@@ -225,8 +225,8 @@ function Index() {
         <section className="mx-auto max-w-6xl px-6 py-24">
           <div className="reveal max-w-2xl">
             <Eyebrow>Why teams pick FæST</Eyebrow>
-            <h2 className="text-4xl text-foreground md:text-5xl">The infrastructure for <Em>serious AI.</Em></h2>
-            <p className="mt-5 text-muted-foreground">Built for teams that need AI to move real work forward with clarity and control.</p>
+            <h2 className="text-4xl text-foreground md:text-5xl">The infrastructure for <Em>serious SI.</Em></h2>
+            <p className="mt-5 text-muted-foreground">Built for teams that need SI to move real work forward with clarity and control.</p>
           </div>
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {PICK.map(([t, d]) => (
@@ -259,8 +259,8 @@ function Index() {
             <h2 className="text-4xl text-foreground md:text-5xl">Projects that <Em>made an impact.</Em></h2>
           </div>
           <article className="glass reveal mt-14 rounded-[18px] p-8 shadow-glow md:p-10">
-            <p className="font-mono text-xs text-primary">ST Engineering · Singapore Airshow 2026 (Event AI Agent)</p>
-            <p className="mt-4 max-w-3xl text-2xl text-foreground md:text-3xl">They needed it in 4 weeks. We had a fully working AI agent for VIP scheduling and engagement live in <span className="text-brand font-semibold">10 days</span>.</p>
+            <p className="font-mono text-xs text-primary">ST Engineering · Singapore Airshow 2026 (Event SI Agent)</p>
+            <p className="mt-4 max-w-3xl text-2xl text-foreground md:text-3xl">They needed it in 4 weeks. We had a fully working SI agent for VIP scheduling and engagement live in <span className="text-brand font-semibold">10 days</span>.</p>
           </article>
           <div className="mt-5 grid gap-5 md:grid-cols-3">
             {RESULTS.map(([c, t, d]) => (
@@ -274,7 +274,7 @@ function Index() {
           <figure className="glass reveal mt-16 grid items-center gap-8 rounded-[18px] p-8 md:grid-cols-[180px_1fr] md:p-10">
             <img src={charlton.url} alt="Charlton Kwan" loading="lazy" className="h-40 w-40 rounded-full object-cover" />
             <div>
-              <blockquote className="font-sans text-xl font-normal leading-relaxed text-foreground md:text-2xl">“The AI-powered Event Scheduler has transformed the way we work by eliminating operational pain points we've struggled with for years. It frees up our time to focus on higher-value tasks, improve efficiency, and ultimately deliver happier customers.”</blockquote>
+              <blockquote className="font-sans text-xl font-normal leading-relaxed text-foreground md:text-2xl">“The SI-powered Event Scheduler has transformed the way we work by eliminating operational pain points we've struggled with for years. It frees up our time to focus on higher-value tasks, improve efficiency, and ultimately deliver happier customers.”</blockquote>
               <figcaption className="mt-4 text-sm"><span className="text-foreground">Charlton Kwan</span><span className="text-muted-foreground"> · Head of Sales, Marine Division, ST Engineering</span></figcaption>
             </div>
           </figure>
@@ -304,7 +304,7 @@ function Index() {
 
       <footer className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-col justify-between gap-3 px-6 py-8 font-mono text-xs text-muted-foreground md:flex-row">
-          <span>FæST · © 2026 · Our WhatsApp AI platform: Quicksales.ai</span>
+          <span>FæST · © 2026 · Our WhatsApp SI platform: Quicksales.ai</span>
           <span className="flex flex-wrap gap-4">
             {NAV.map(([l, h]) => <a key={l} href={h} className="hover:text-foreground">{l}</a>)}
             <a href="#top" className="hover:text-foreground">Privacy policy</a>

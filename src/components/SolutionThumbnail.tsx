@@ -11,7 +11,7 @@ import trainingManagement from "@/assets/solutions/training-management.jpg";
 
 const thumbnails = [
   { src: contentMarketing, alt: "Content creation dashboard with jewellery campaign photos and scheduling" },
-  { src: creativeStudio, alt: "AI image studio with landscape outputs and visual reference controls" },
+  { src: creativeStudio, alt: "SI image studio with landscape outputs and visual reference controls" },
   { src: customerSupport, alt: "Customer support inbox and mobile assistant conversation" },
   { src: chatOperations, alt: "Procurement conversation with purchase orders and stock insights" },
   { src: salesSuite, alt: "Three-party viewing scheduling with a confirmed appointment" },
