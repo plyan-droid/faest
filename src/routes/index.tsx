@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 import { LightStream } from "@/components/LightStream";
 import { StudioPanel } from "@/components/StudioPanel";
-import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { WhatsAppFloat, WA_URL } from "@/components/WhatsAppFloat";
 import { AwardsStrip, PartnerMarquee } from "@/components/TrustStrips";
 import charlton from "@/assets/logos/charlton-kwan.png.asset.json";
 import wordmark from "@/assets/faest-wordmark-t.png.asset.json";
@@ -295,7 +295,7 @@ function Index() {
             <p className="mx-auto mt-6 max-w-xl text-muted-foreground">Tell us the task that eats the most of your team's time. We'll show you what an agent can take off their plate. No commitment required.</p>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
               <a href="mailto:support@faest.si" className={btnPrimary}>Book a free scoping call</a>
-              <a href="#contact" className={btnGhost}>Chat with us on WhatsApp</a>
+              <a href={WA_URL} target="_blank" rel="noopener noreferrer" className={btnGhost}>Chat with us on WhatsApp</a>
             </div>
             <p className="mt-8 font-mono text-xs text-muted-foreground">support@faest.si · faest.si</p>
           </div>

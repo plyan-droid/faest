@@ -1,11 +1,12 @@
 // WhatsApp float button.
 const WA_NUMBER = "6587718834";
 const WA_TEXT = encodeURIComponent("Hi FæST, I'd like to find out more about your Superintelligence.");
+export const WA_URL = `https://wa.me/${WA_NUMBER}?text=${WA_TEXT}`;
 
 export function WhatsAppFloat() {
   return (
     <a
-      href={`https://wa.me/${WA_NUMBER}?text=${WA_TEXT}`}
+      href={WA_URL}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with FæST on WhatsApp"
