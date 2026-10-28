@@ -26,9 +26,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "FæST | Superintelligence for Business" },
-      { name: "description", content: "AI agents that handle sales, marketing, customer support and property operations on WhatsApp and beyond. Live in days, not months." },
+      { name: "description", content: "Superintelligence that handles sales, marketing, customer support and property operations on WhatsApp and beyond. Live in days, not months." },
       { property: "og:title", content: "FæST | Superintelligence for Business" },
-      { property: "og:description", content: "AI agents that handle sales, marketing, customer support and property operations on WhatsApp and beyond." },
+      { property: "og:description", content: "Superintelligence that handles sales, marketing, customer support and property operations on WhatsApp and beyond." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -291,7 +291,7 @@ function Index() {
         <section id="contact" className="mx-auto max-w-3xl px-6 py-28 text-center">
           <div className="reveal">
             <Eyebrow>Get started</Eyebrow>
-            <h2 className="text-5xl text-foreground md:text-6xl">Let's build your <Em>AI workforce.</Em></h2>
+            <h2 className="text-5xl text-foreground md:text-6xl">Let's build your <Em>SI workforce.</Em></h2>
             <p className="mx-auto mt-6 max-w-xl text-muted-foreground">Tell us the task that eats the most of your team's time. We'll show you what an agent can take off their plate. No commitment required.</p>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
               <a href="mailto:support@faest.si" className={btnPrimary}>Book a free scoping call</a>
