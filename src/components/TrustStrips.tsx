@@ -24,11 +24,11 @@ const PARTNERS = [
   ["Alibaba Cloud", alibaba.url], ["JP Games", jp.url], ["PingCAP", pingcap.url], ["CertiK", certik.url],
   ["PCCW", pccw.url], ["Viu", viu.url], ["ST Engineering", st.url],
 ];
-const logo = "h-8 w-auto object-contain opacity-70 transition hover:opacity-100 [filter:brightness(0)_invert(1)]";
+const logo = "h-7 w-auto object-contain opacity-50 grayscale transition hover:opacity-100 [filter:brightness(0)_invert(1)]";
 
 export function AwardsStrip() {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-12">
+    <section className="mx-auto max-w-6xl px-6 py-16">
       <p className="reveal mb-6 text-center font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Awards & recognition</p>
       <div className="reveal flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
         {AWARDS.map(([n, u]) => <img key={n} src={u} alt={n} loading="lazy" className={logo} />)}

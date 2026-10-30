@@ -37,14 +37,18 @@ export const Route = createFileRoute("/")({
 });
 
 const Em = ({ children }: { children: ReactNode }) => (
-  <em className="text-brand pr-1 font-serif font-normal italic">{children}</em>
+  <em className="text-brand pr-1 font-serif font-light italic">{children}</em>
 );
 const Eyebrow = ({ children }: { children: ReactNode }) => (
-  <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-primary">{children}</p>
+  <p className="label-pill mb-6 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground"><span className="h-1.5 w-1.5 rounded-full bg-primary" />{children}</p>
 );
+const H2 = ({ children }: { children: ReactNode }) => (
+  <h2 className="text-4xl font-medium leading-[1.05] tracking-[-0.04em] text-foreground md:text-[3.4rem]">{children}</h2>
+);
+const card = "card-premium reveal lift rounded-[20px]";
 
-const btnPrimary = "bg-brand inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-primary-foreground shadow-glow transition hover:opacity-90";
-const btnGhost = "glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm text-foreground transition hover:border-primary";
+const btnPrimary = "bg-brand btn-shine inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-primary-foreground transition hover:opacity-90";
+const btnGhost = "inline-flex items-center gap-2 rounded-full border border-border px-6 py-3 text-sm text-foreground transition hover:border-primary hover:bg-secondary";
 
 const POINTS = [
   ["Replies instantly", "Answers in seconds and remembers past conversations, even weeks later. Knows when to hand off to a real person instead of guessing."],
@@ -102,210 +106,232 @@ function Logo() {
 }
 
 function Index() {
+  const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")), { threshold: 0.12 });
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { io.disconnect(); window.removeEventListener("scroll", onScroll); };
   }, []);
+  const delay = (i: number) => ({ transitionDelay: `${i * 90}ms` });
+  const section = "mx-auto max-w-6xl px-6 py-28 md:py-36";
 
   return (
     <div id="top" className="relative min-h-screen overflow-x-hidden">
       <LightStream />
-      <header className="sticky top-0 z-20 border-b border-border backdrop-blur-xl">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <header className="fixed inset-x-0 top-0 z-20 flex justify-center px-4 pt-4">
+        <nav className={`flex w-full items-center justify-between rounded-full border px-5 backdrop-blur-xl transition-all duration-500 ${scrolled ? "max-w-4xl border-border bg-background/70 py-2.5" : "max-w-6xl border-transparent py-4"}`}>
           <Logo />
-          <div className="hidden gap-8 text-sm text-muted-foreground md:flex">
-            {NAV.map(([l, h]) => <a key={l} href={h} className="hover:text-foreground">{l}</a>)}
+          <div className="hidden gap-8 text-[13px] text-muted-foreground md:flex">
+            {NAV.map(([l, h]) => <a key={l} href={h} className="transition hover:text-foreground">{l}</a>)}
           </div>
-          <div className="flex items-center gap-3">
-            <span className="glass hidden rounded-full px-3 py-1 font-mono text-xs text-muted-foreground sm:inline"><span className="text-teal">●</span> agents online</span>
-            <a href="#contact" className={btnPrimary}>Book a scoping call</a>
-          </div>
+          <a href="#contact" className="rounded-full bg-foreground px-4 py-2 text-[13px] font-medium text-background transition hover:opacity-90">Book a call</a>
         </nav>
       </header>
 
       <main>
-        <section className="mx-auto grid max-w-6xl items-center gap-14 px-6 pb-24 pt-20 lg:grid-cols-2">
-          <div className="reveal">
-            <Eyebrow>Superintelligence for business</Eyebrow>
-            <h1 className="text-5xl leading-[1.02] text-foreground md:text-6xl">Superintelligence that works <Em>for your business.</Em></h1>
-            <p className="mt-6 max-w-md text-lg text-muted-foreground">Sales, marketing, customer support and property operations, automated on WhatsApp, LINE and beyond. Your agents do the chasing. Your people make the decisions.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
+        <section className="mx-auto max-w-5xl px-6 pb-20 pt-44 text-center md:pt-52">
+          <div className="reveal flex flex-col items-center">
+            <Eyebrow>Superintelligence for business <span className="text-teal">· agents online</span></Eyebrow>
+            <h1 className="text-5xl font-medium leading-[0.98] tracking-[-0.05em] text-foreground md:text-[5.5rem]">Superintelligence that works <Em>for your business.</Em></h1>
+            <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">Sales, marketing, customer support and property operations, automated on WhatsApp, LINE and beyond. Your agents do the chasing. Your people make the decisions.</p>
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
               <a href="#contact" className={btnPrimary}>Book a free scoping call</a>
+              <a href="#solutions" className={btnGhost}>Explore solutions</a>
             </div>
-            <p className="mt-6 font-mono text-xs text-muted-foreground">Not sure which solution fits? We'll scope it with you. No commitment required.</p>
+            <p className="mt-6 font-mono text-[11px] text-muted-foreground">No commitment required. We'll scope it with you.</p>
           </div>
-          <div className="reveal"><StudioPanel /></div>
+          <div className="reveal relative mx-auto mt-24 max-w-3xl text-left">
+            <div className="bg-brand absolute -inset-x-10 -bottom-10 top-1/2 -z-10 rounded-full opacity-25 blur-3xl" />
+            <StudioPanel />
+          </div>
         </section>
 
         <AwardsStrip />
         <PartnerMarquee />
 
-        <section className="mx-auto max-w-6xl px-6 py-24">
+        <section className={section}>
           <div className="reveal max-w-2xl">
             <Eyebrow>How it works</Eyebrow>
-            <h2 className="text-4xl text-foreground md:text-5xl">From business intent to a working process <Em>in 3 steps.</Em></h2>
+            <H2>From business intent to a working process <Em>in 3 steps.</Em></H2>
           </div>
-          <div className="mt-14 grid gap-5 md:grid-cols-3">
+          <div className="mt-20 grid gap-12 md:grid-cols-3">
             {HOW.map(([t, d], i) => (
-              <article key={t} className="glass reveal rounded-[18px] p-6" style={{ transitionDelay: `${i * 120}ms` }}>
-                <p className="font-mono text-xs text-primary">Step 0{i + 1}</p>
-                <h3 className="mt-3 text-2xl text-foreground">{t}</h3>
-                <p className="mt-3 text-sm text-muted-foreground">{d}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-6xl px-6 py-24">
-          <div className="reveal max-w-2xl">
-            <Eyebrow>Conversations that create opportunities</Eyebrow>
-            <h2 className="text-4xl text-foreground md:text-5xl">Most AI just answers messages. <Em>Ours learns what actually helps.</Em></h2>
-            <p className="mt-5 text-muted-foreground">Our agents get better with every conversation. They remember context, act on it, and show you what's working.</p>
-          </div>
-          <div className="mt-14 grid gap-5 md:grid-cols-3">
-            {POINTS.map(([t, d], i) => (
-              <article key={t} className="glass reveal rounded-[18px] p-6" style={{ transitionDelay: `${i * 120}ms` }}>
+              <div key={t} className="reveal border-t border-border pt-8" style={delay(i)}>
                 <p className="font-mono text-xs text-primary">0{i + 1}</p>
-                <h3 className="mt-3 text-2xl text-foreground">{t}</h3>
-                <p className="mt-3 text-sm text-muted-foreground">{d}</p>
-              </article>
+                <h3 className="mt-5 text-2xl font-medium text-foreground">{t}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{d}</p>
+              </div>
             ))}
           </div>
         </section>
 
-        <section id="solutions" className="mx-auto max-w-6xl px-6 py-24">
+        <section className={section}>
+          <div className="reveal grid gap-8 md:grid-cols-2 md:items-end">
+            <div><Eyebrow>Conversations that create opportunities</Eyebrow>
+              <H2>Most AI just answers messages. <Em>Ours learns what actually helps.</Em></H2></div>
+            <p className="text-muted-foreground md:pb-2">Our agents get better with every conversation. They remember context, act on it, and show you what's working.</p>
+          </div>
+          <div className="mt-20 grid gap-12 md:grid-cols-3">
+            {POINTS.map(([t, d], i) => (
+              <div key={t} className="reveal border-t border-border pt-8" style={delay(i)}>
+                <p className="font-mono text-xs text-primary">0{i + 1}</p>
+                <h3 className="mt-5 text-xl font-medium text-foreground">{t}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{d}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="solutions" className={section}>
           <div className="reveal max-w-2xl">
             <Eyebrow>Our solutions</Eyebrow>
-            <h2 className="text-4xl text-foreground md:text-5xl">10 SI solutions. <Em>One platform.</Em></h2>
-            <p className="mt-5 text-muted-foreground">Each one can run on its own or together. Start with the problem that costs you the most time.</p>
+            <H2>10 SI solutions. <Em>One platform.</Em></H2>
+            <p className="mt-6 text-muted-foreground">Each one can run on its own or together. Start with the problem that costs you the most time.</p>
           </div>
-          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
             {SOLUTIONS.map(([n, d, b], i) => (
-              <article key={n} className="glass reveal group flex flex-col overflow-hidden rounded-[18px]">
-                <SolutionThumbnail index={i} />
+              <article key={n} className={`${card} group flex flex-col overflow-hidden ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"}`} style={delay(i % 3)}>
+                <div className="relative">
+                  <SolutionThumbnail index={i} />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background/80 to-transparent" />
+                </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <p className="font-mono text-xs text-primary">{String(i + 1).padStart(2, "0")}</p>
-                  <h3 className="mt-3 text-xl text-foreground">{n}</h3>
-                  <p className="mt-2 flex-1 text-sm text-muted-foreground">{d}</p>
-                  <p className="mt-4 font-mono text-[11px] text-teal">Best for: {b}</p>
+                  <p className="font-mono text-[11px] text-muted-foreground">{String(i + 1).padStart(2, "0")}</p>
+                  <h3 className={`mt-2 font-medium text-foreground ${i < 2 ? "text-2xl" : "text-lg"}`}>{n}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{d}</p>
+                  <p className="mt-5 font-mono text-[11px] text-teal">Best for: {b}</p>
                 </div>
               </article>
             ))}
           </div>
-          <p className="reveal mt-10 text-center text-sm text-muted-foreground">Not sure which fits? We'll scope it with you. No commitment required.</p>
+          <p className="reveal mt-12 text-center text-sm text-muted-foreground">Not sure which fits? We'll scope it with you. No commitment required.</p>
         </section>
 
-        <section id="story" className="mx-auto max-w-6xl px-6 py-24">
-          <div className="reveal max-w-2xl">
-            <Eyebrow>One incident, start to finish</Eyebrow>
-            <h2 className="text-4xl text-foreground md:text-5xl">Saturday, 2:15pm. <Em>An escalator stops.</Em></h2>
-            <p className="mt-5 text-muted-foreground">Here's how our Mall Management SI handles it, with only one human decision in the chain.</p>
+        <section id="story" className={section}>
+          <div className="grid gap-16 lg:grid-cols-[1fr_1.2fr]">
+            <div className="reveal lg:sticky lg:top-32 lg:self-start">
+              <Eyebrow>One incident, start to finish</Eyebrow>
+              <H2>Saturday, 2:15pm. <Em>An escalator stops.</Em></H2>
+              <p className="mt-6 text-muted-foreground">Here's how our Mall Management SI handles it, with only one human decision in the chain.</p>
+            </div>
+            <ol className="relative space-y-3 pl-10">
+              <span className="bg-brand absolute bottom-4 left-[11px] top-4 w-px opacity-60" />
+              {TIMELINE.map(([t, s, d, st], i) => (
+                <li key={s} className={`${card} relative p-5`} style={delay(i)}>
+                  <span className={`absolute -left-[34px] top-6 h-2.5 w-2.5 rounded-full ring-4 ring-background ${st === "Gate" ? "bg-accent" : "bg-primary"}`} />
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <p className="text-sm text-foreground"><span className="mr-3 font-mono text-xs text-muted-foreground">{t}</span>{s}</p>
+                    <span className={`font-mono text-[10px] uppercase tracking-wider ${st === "Gate" ? "text-accent" : "text-teal"}`}>{st}</span>
+                  </div>
+                  <p className="mt-1 text-sm text-muted-foreground">{d}</p>
+                </li>
+              ))}
+            </ol>
           </div>
-          <ol className="mt-14 space-y-4 border-l border-border pl-6">
-            {TIMELINE.map(([t, s, d, st]) => (
-              <li key={s} className="glass reveal relative rounded-[18px] p-5">
-                <span className="bg-brand absolute -left-[31px] top-7 h-2.5 w-2.5 rounded-full" />
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <p className="font-mono text-sm text-primary">{t} · <span className="text-foreground">{s}</span></p>
-                  <span className={`font-mono text-[11px] uppercase tracking-wider ${st === "Gate" ? "text-accent" : "text-teal"}`}>{st}</span>
-                </div>
-                <p className="mt-1 text-sm text-muted-foreground">{d}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-14 grid gap-5 md:grid-cols-2">
-            {WHY.map(([t, d]) => (
-              <div key={t} className="reveal"><h3 className="text-lg text-foreground">{t}</h3><p className="mt-1 text-sm text-muted-foreground">{d}</p></div>
+          <div className="mt-24 grid gap-10 border-t border-border pt-12 sm:grid-cols-2 lg:grid-cols-4">
+            {WHY.map(([t, d], i) => (
+              <div key={t} className="reveal" style={delay(i)}><h3 className="text-base font-medium text-foreground">{t}</h3><p className="mt-2 text-sm text-muted-foreground">{d}</p></div>
             ))}
           </div>
-          <p className="reveal mt-10 text-sm text-muted-foreground"><span className="text-foreground">Connects to what you already run: </span>{CONNECTS}.</p>
+          <p className="reveal mt-12 text-sm leading-relaxed text-muted-foreground"><span className="text-foreground">Connects to what you already run: </span>{CONNECTS}.</p>
         </section>
 
-        <section className="mx-auto max-w-6xl px-6 py-24">
-          <div className="reveal max-w-2xl">
-            <Eyebrow>Why teams pick FæST</Eyebrow>
-            <h2 className="text-4xl text-foreground md:text-5xl">The infrastructure for <Em>serious SI.</Em></h2>
-            <p className="mt-5 text-muted-foreground">Built for teams that need SI to move real work forward with clarity and control.</p>
+        <section className={section}>
+          <div className="reveal mx-auto max-w-2xl text-center">
+            <div className="flex justify-center"><Eyebrow>Why teams pick FæST</Eyebrow></div>
+            <H2>The infrastructure for <Em>serious SI.</Em></H2>
+            <p className="mt-6 text-muted-foreground">Built for teams that need SI to move real work forward with clarity and control.</p>
           </div>
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {PICK.map(([t, d]) => (
-              <article key={t} className="glass reveal rounded-[18px] p-6">
-                <h3 className="text-xl text-foreground">{t}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{d}</p>
+          <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {PICK.map(([t, d], i) => (
+              <article key={t} className={`${card} p-7`} style={delay(i % 3)}>
+                <span className="font-mono text-[11px] text-primary">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-4 text-lg font-medium text-foreground">{t}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{d}</p>
               </article>
             ))}
           </div>
         </section>
 
-        <section id="industries" className="mx-auto max-w-6xl px-6 py-24">
+        <section id="industries" className={section}>
           <div className="reveal max-w-2xl">
             <Eyebrow>Industries we serve</Eyebrow>
-            <h2 className="text-4xl text-foreground md:text-5xl">Built for businesses that <Em>sell and serve over chat.</Em></h2>
+            <H2>Built for businesses that <Em>sell and serve over chat.</Em></H2>
           </div>
-          <div className="glass reveal mt-14 divide-y divide-border rounded-[18px]">
-            {INDUSTRIES.map(([n, d]) => (
-              <div key={n} className="grid gap-1 p-6 md:grid-cols-[320px_1fr]">
-                <h3 className="text-lg text-foreground">{n}</h3><p className="text-sm text-muted-foreground">{d}</p>
+          <div className="mt-16 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {INDUSTRIES.map(([n, d], i) => (
+              <div key={n} className={`${card} p-6`} style={delay(i)}>
+                <h3 className="text-base font-medium text-foreground">{n}</h3>
+                <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{d}</p>
               </div>
             ))}
           </div>
           <p className="reveal mt-8 text-sm text-muted-foreground">Not on the list? Our agents adapt to any business that sells or serves customers over chat.</p>
         </section>
 
-        <section id="results" className="mx-auto max-w-6xl px-6 py-24">
+        <section id="results" className={section}>
           <div className="reveal max-w-2xl">
             <Eyebrow>Success stories</Eyebrow>
-            <h2 className="text-4xl text-foreground md:text-5xl">Projects that <Em>made an impact.</Em></h2>
+            <H2>Projects that <Em>made an impact.</Em></H2>
           </div>
-          <article className="glass reveal mt-14 rounded-[18px] p-8 shadow-glow md:p-10">
-            <p className="font-mono text-xs text-primary">ST Engineering · Singapore Airshow 2026 (Event SI Agent)</p>
-            <p className="mt-4 max-w-3xl text-2xl text-foreground md:text-3xl">They needed it in 4 weeks. We had a fully working SI agent for VIP scheduling and engagement live in <span className="text-brand font-semibold">10 days</span>.</p>
+          <article className="reveal mt-16 grid gap-8 border-y border-border py-12 md:grid-cols-[auto_1fr] md:items-center md:gap-16">
+            <p className="text-brand font-display text-7xl font-medium tracking-[-0.05em] md:text-9xl">10 days</p>
+            <div>
+              <p className="font-mono text-xs text-primary">ST Engineering · Singapore Airshow 2026 (Event SI Agent)</p>
+              <p className="mt-4 text-xl leading-snug text-foreground md:text-2xl">They needed it in 4 weeks. We had a fully working SI agent for VIP scheduling and engagement live in 10 days.</p>
+            </div>
           </article>
-          <div className="mt-5 grid gap-5 md:grid-cols-3">
-            {RESULTS.map(([c, t, d]) => (
-              <article key={c} className="glass reveal rounded-[18px] p-6">
+          <div className="grid divide-border md:grid-cols-3 md:divide-x">
+            {RESULTS.map(([c, t, d], i) => (
+              <div key={c} className="reveal border-b border-border py-8 md:border-b-0 md:px-8 md:first:pl-0" style={delay(i)}>
                 <p className="font-mono text-xs text-primary">{c}</p>
-                <h3 className="mt-3 text-xl text-foreground">{t}</h3>
+                <h3 className="mt-3 text-lg font-medium text-foreground">{t}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{d}</p>
-              </article>
+              </div>
             ))}
           </div>
-          <figure className="glass reveal mt-16 grid items-center gap-8 rounded-[18px] p-8 md:grid-cols-[180px_1fr] md:p-10">
-            <img src={charlton.url} alt="Charlton Kwan" loading="lazy" className="h-40 w-40 rounded-full object-cover" />
+          <figure className="card-premium reveal mt-20 grid items-center gap-10 rounded-[24px] p-8 md:grid-cols-[200px_1fr] md:p-12">
+            <img src={charlton.url} alt="Charlton Kwan" loading="lazy" className="h-44 w-44 rounded-full object-cover ring-1 ring-border" />
             <div>
-              <blockquote className="font-sans text-xl font-normal leading-relaxed text-foreground md:text-2xl">“The SI-powered Event Scheduler has transformed the way we work by eliminating operational pain points we've struggled with for years. It frees up our time to focus on higher-value tasks, improve efficiency, and ultimately deliver happier customers.”</blockquote>
-              <figcaption className="mt-4 text-sm"><span className="text-foreground">Charlton Kwan</span><span className="text-muted-foreground"> · Head of Sales, Marine Division, ST Engineering</span></figcaption>
+              <blockquote className="font-sans text-xl font-light leading-relaxed text-foreground md:text-[1.6rem]">“The SI-powered Event Scheduler has transformed the way we work by eliminating operational pain points we've struggled with for years. It frees up our time to focus on higher-value tasks, improve efficiency, and ultimately deliver happier customers.”</blockquote>
+              <figcaption className="mt-6 text-sm"><span className="text-foreground">Charlton Kwan</span><span className="text-muted-foreground"> · Head of Sales, Marine Division, ST Engineering</span></figcaption>
             </div>
           </figure>
-          <div className="mt-5 grid gap-5 md:grid-cols-2">
-            {QUOTES.map(([q, n, r]) => (
-              <figure key={n} className="glass reveal rounded-[18px] p-6">
-                <blockquote className="font-sans text-lg font-normal leading-relaxed text-foreground">“{q}”</blockquote>
-                <figcaption className="mt-4 text-sm"><span className="text-foreground">{n}</span><span className="text-muted-foreground"> · {r}</span></figcaption>
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
+            {QUOTES.map(([q, n, r], i) => (
+              <figure key={n} className={`${card} flex flex-col p-7`} style={delay(i)}>
+                <blockquote className="flex-1 font-sans text-[15px] font-normal leading-relaxed text-foreground">“{q}”</blockquote>
+                <figcaption className="mt-6 border-t border-border pt-4 text-sm"><span className="block text-foreground">{n}</span><span className="text-xs text-muted-foreground">{r}</span></figcaption>
               </figure>
             ))}
           </div>
         </section>
 
-        <section id="contact" className="mx-auto max-w-3xl px-6 py-28 text-center">
-          <div className="reveal">
-            <Eyebrow>Get started</Eyebrow>
-            <h2 className="text-5xl text-foreground md:text-6xl">Let's build your <Em>SI workforce.</Em></h2>
-            <p className="mx-auto mt-6 max-w-xl text-muted-foreground">Tell us the task that eats the most of your team's time. We'll show you what an agent can take off their plate. No commitment required.</p>
-            <div className="mt-10 flex flex-wrap justify-center gap-3">
-              <a href="mailto:support@faest.si" className={btnPrimary}>Book a free scoping call</a>
-              <a href={WA_URL} target="_blank" rel="noopener noreferrer" className={btnGhost}>Chat with us on WhatsApp</a>
+        <section id="contact" className="mx-auto max-w-5xl px-6 py-28 md:py-36">
+          <div className="card-premium reveal relative overflow-hidden rounded-[28px] px-6 py-20 text-center md:px-16">
+            <div className="bg-brand pointer-events-none absolute -top-40 left-1/2 h-72 w-[70%] -translate-x-1/2 rounded-full opacity-30 blur-3xl" />
+            <div className="relative flex flex-col items-center">
+              <Eyebrow>Get started</Eyebrow>
+              <h2 className="text-5xl font-medium leading-[1] tracking-[-0.05em] text-foreground md:text-7xl">Let's build your <Em>SI workforce.</Em></h2>
+              <p className="mx-auto mt-6 max-w-xl text-muted-foreground">Tell us the task that eats the most of your team's time. We'll show you what an agent can take off their plate. No commitment required.</p>
+              <div className="mt-10 flex flex-wrap justify-center gap-3">
+                <a href="mailto:support@faest.si" className={btnPrimary}>Book a free scoping call</a>
+                <a href={WA_URL} target="_blank" rel="noopener noreferrer" className={btnGhost}>Chat with us on WhatsApp</a>
+              </div>
+              <p className="mt-8 font-mono text-xs text-muted-foreground">support@faest.si · faest.si</p>
             </div>
-            <p className="mt-8 font-mono text-xs text-muted-foreground">support@faest.si · faest.si</p>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-3 px-6 py-8 font-mono text-xs text-muted-foreground md:flex-row">
-          <span>FæST · © 2026 · Our WhatsApp SI platform: Quicksales.ai</span>
-          <span className="flex flex-wrap gap-4">
+      <footer>
+        <div className="hairline mx-auto max-w-6xl" />
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-10 text-xs text-muted-foreground md:flex-row">
+          <span className="flex items-center gap-3"><img src={wordmark.url} alt="FæST" className="h-5 w-auto opacity-80" /> © 2026 · Our WhatsApp SI platform: Quicksales.ai</span>
+          <span className="flex flex-wrap gap-5">
             {NAV.map(([l, h]) => <a key={l} href={h} className="hover:text-foreground">{l}</a>)}
             <a href="#top" className="hover:text-foreground">Privacy policy</a>
           </span>
