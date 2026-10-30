@@ -181,3 +181,32 @@ body { font-family: var(--font-sans); }
   background: #25d366;
   color: #fff;
 }
+
+/* Premium polish */
+@utility card-premium {
+  position: relative;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--foreground) 4%, transparent), color-mix(in oklab, var(--foreground) 1%, transparent)), var(--card);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid color-mix(in oklab, var(--foreground) 7%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--foreground) 10%, transparent);
+  transition: transform .5s cubic-bezier(.2,.7,.2,1), border-color .4s ease, box-shadow .4s ease, opacity .8s ease;
+  &:hover {
+    border-color: color-mix(in oklab, var(--primary) 35%, transparent);
+    box-shadow: inset 0 1px 0 color-mix(in oklab, var(--foreground) 14%, transparent), 0 20px 50px -24px color-mix(in oklab, var(--primary) 55%, transparent);
+  }
+}
+@utility hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--foreground) 14%, transparent), transparent);
+}
+@utility btn-shine {
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--foreground) 35%, transparent), 0 10px 30px -10px color-mix(in oklab, var(--primary) 70%, transparent);
+}
+@utility label-pill {
+  display: inline-flex; align-items: center; gap: .5rem;
+  border: 1px solid color-mix(in oklab, var(--foreground) 10%, transparent);
+  background: color-mix(in oklab, var(--foreground) 3%, transparent);
+  border-radius: 9999px; padding: .3rem .8rem;
+}
+.reveal.in.lift:hover { transform: translateY(-4px); }
+@media (prefers-reduced-motion: reduce) { .reveal { transition: none; } .reveal.in.lift:hover { transform: none; } }
