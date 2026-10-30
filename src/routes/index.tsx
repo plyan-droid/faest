@@ -191,16 +191,16 @@ function Index() {
             <H2>10 SI solutions. <Em>One platform.</Em></H2>
             <p className="mt-6 text-muted-foreground">Each one can run on its own or together. Start with the problem that costs you the most time.</p>
           </div>
-          <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+          <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {SOLUTIONS.map(([n, d, b], i) => (
-              <article key={n} className={`${card} group flex flex-col overflow-hidden ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"}`} style={delay(i % 3)}>
+              <article key={n} className={`${card} group flex flex-col overflow-hidden`} style={delay(i % 3)}>
                 <div className="relative">
                   <SolutionThumbnail index={i} />
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background/80 to-transparent" />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <p className="font-mono text-[11px] text-muted-foreground">{String(i + 1).padStart(2, "0")}</p>
-                  <h3 className={`mt-2 font-medium text-foreground ${i < 2 ? "text-2xl" : "text-lg"}`}>{n}</h3>
+                  <h3 className="mt-2 text-lg font-medium text-foreground">{n}</h3>
                   <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{d}</p>
                   <p className="mt-5 font-mono text-[11px] text-teal">Best for: {b}</p>
                 </div>
