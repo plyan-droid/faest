@@ -23,21 +23,38 @@ export function LightStream() {
     let raf = 0, s = window.scrollY;
     let mx = 0, my = 0, tmx = 0, tmy = 0;
 
+    // Scroll waypoints: [progress, x vw, y vh, rotate deg, scaleX, scaleY, opacity]
+    // Wide ribbon at top -> tall curve at right -> sweeps to left -> low flat waves at bottom.
+    const WP = [
+      [0, 0, -8, 0, 1.08, 1, 1],
+      [0.22, 28, 6, 68, 1.25, 0.9, 0.75],
+      [0.45, -26, 14, -62, 1.25, 0.9, 0.7],
+      [0.7, 18, 28, 12, 1.15, 0.85, 0.75],
+      [1, 0, 38, 0, 1.2, 0.7, 0.9],
+    ];
+    const at = (p: number) => {
+      let i = 0;
+      while (i < WP.length - 2 && p > WP[i + 1]![0]!) i++;
+      const a = WP[i]!, b = WP[i + 1]!;
+      let f = Math.min(1, Math.max(0, (p - a[0]!) / (b[0]! - a[0]!)));
+      f = f * f * (3 - 2 * f);
+      return a.map((v, j) => v + (b[j]! - v) * f);
+    };
+
     const draw = (t: number) => {
       const h = window.innerHeight;
       const max = Math.max(1, document.documentElement.scrollHeight - h);
-      const prog = s / max;
+      const prog = Math.min(1, s / max);
       const phase = s * 0.004 + (reduce ? 0 : t * 0.0004);
       const k = Math.sin(phase); // thick <-> thin
-      const swing = Math.sin(prog * Math.PI * 4) * 11; // left/right in vw
-      const x = swing + mx * 2.5;
-      const y = (prog - 0.15) * h * 0.25 + my * 15;
-      const tilt = mx * 1.5;
-      el.style.transform = `translate3d(${x}vw, ${y}px, 0) rotate(${tilt}deg) scale(1.08, ${1 + k * 0.18})`;
-      // A seamless gradient travels over the intact image, in the same scroll
-      // direction as the thickness pulse. No hue rotation or resampled strips.
+      const [, wx, wy, wr, sx, sy, op] = at(prog);
+      const x = wx! + mx * 2.5;
+      const y = wy! + my * 1.5;
+      const tilt = wr! + mx * 1.5;
+      el.style.transform = `translate3d(${x}vw, ${y}vh, 0) rotate(${tilt}deg) scale(${sx}, ${sy! * (1 + k * 0.15)})`;
       colourLayer.style.backgroundPosition = `${s * 0.9}px 0`;
       el.style.filter = `brightness(${1 + k * 0.12})`;
+      el.style.opacity = String(op);
     };
 
     const onMouse = (e: PointerEvent) => {
