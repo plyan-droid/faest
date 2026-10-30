@@ -22,18 +22,19 @@ Keep all content, the light wave, brand colours, photos and the WhatsApp button.
 - Contact/final call: one large glass panel with a soft gradient glow behind it.
 - Footer: slim, minimal, with a hairline top border.
 
-## Background wave that flows with scrolling (like the Relay video)
-- The wave changes as you scroll down the page, the same way the Relay example does:
-  - Top: a wide, soft glowing ribbon behind the hero.
-  - Middle sections: it bends into tall curving strands at the side of the page, then sweeps back across.
+## Background wave that travels down with scrolling (like the Relay video)
+- The wave travels down the page with you as you scroll, the way Relay's does. It is not stuck in one spot.
+- Its shape changes as it travels:
+  - Top: a wide ribbon behind the hero.
+  - Middle sections: it bends into tall curves at the side of the page, then sweeps back across.
   - Lower sections: it flattens into low horizontal waves along the bottom, behind the cards.
-- Fine shimmering light strands and small floating sparkles (dots of light) drift along the wave, which adds the premium feel.
-- Scrolling moves it smoothly forward, never jerky. Colours stay in the FæST blue, teal, olive and orange, with mostly blue and teal.
-- Sections and cards stay readable: the wave dims slightly behind text-heavy areas.
+- No extra sparkles or added lights. It is the same wave, just moving.
+- Scrolling moves it smoothly, never jerky. Colours stay FæST blue, teal, olive and orange.
+- Text stays readable: the wave dims slightly behind text-heavy areas.
 - When motion is reduced, it stays still.
 
 ## Technical details
 - Edit `src/styles.css` tokens and utilities (spacing scale, card highlight, button shine, hover lift) and restructure section markup in `src/routes/index.tsx`, `TrustStrips.tsx` and `SolutionThumbnail.tsx` sizing only.
-- LightStream keeps the brand still image plus masked colour layer, extended with scroll-keyed shape stages (position, rotation, scale interpolated between section waypoints) and a light canvas layer of fine strands and sparkles. StudioPanel logic and WhatsAppFloat unchanged. Testimonials stay upright sans. No Singapore, no Yadah, FæST branding kept.
+- LightStream keeps the brand still image plus masked colour layer, extended with scroll-keyed shape stages (position, rotation, scale interpolated between section waypoints, lerp-smoothed). No particle or extra light layer. StudioPanel logic and WhatsAppFloat unchanged. Testimonials stay upright sans. No Singapore, no Yadah, FæST branding kept.
 - Add both tasks to roadmap.md.
 - Check desktop and mobile with screenshots.
