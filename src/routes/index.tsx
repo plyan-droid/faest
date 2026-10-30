@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { LightStream } from "@/components/LightStream";
 import { StudioPanel } from "@/components/StudioPanel";
 import { WhatsAppFloat, WA_URL } from "@/components/WhatsAppFloat";
