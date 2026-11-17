@@ -9,7 +9,7 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Keep the decorative light wave in its own component (src/components/LightStream.tsx) using the brand still image animated by transforms; this keeps it independent of page content and matches the Faest sample exactly.
-- Feather the still image with a luminosity-derived glow mask aligned to its cover/center sizing; this preserves the bright ribbon while suppressing distant background haze.
-- Recolour the intact light-wave image with a seamless, scroll-translated CSS colour-blend layer using brand tokens, masked to the image’s luminous ribbon with matching cover/center sizing; this keeps travelling colours on the wave without background spill, strip seams or hue-rotation palette drift.
+- Keep the decorative light stream in its own component (src/components/LightStream.tsx), drawn on canvas as a ribbon of fine light strands that runs down the whole page with pulses of light travelling down each strand (the Relay reference); the owner rejected the earlier still-image wave moved by transforms because it only slid and rotated instead of flowing, so do not go back to it.
+- Colour the strands from the brand tokens (--primary, --teal, --olive, --accent) read at runtime and blended along the length of the stream; this keeps the palette on brand without hue rotation.
+- Keep the soft glow on its own small canvas blurred with CSS, separate from the crisp strands; this gives the light-source glow and the out-of-focus stretches without blurring the lines.
 - Keep the ordered solution-thumbnail assets and descriptive alt text in a dedicated presentation component; this keeps product imagery separate from the existing solution copy.
