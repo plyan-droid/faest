@@ -7,6 +7,8 @@ import { useEffect, useRef } from "react";
  * out again), drifts up with the page at a slower rate, and pulses of light
  * travel down every strand, faster while scrolling. Stretches of it fall out
  * of focus into a soft glow, and it leans towards the mouse pointer.
+ * It keeps clear of the copy: beside each heading block it bends away to the
+ * emptier side, and where there is no room it fades its strands to a glow.
  * Reduced motion: a still ribbon that only follows the scroll position.
  */
 
@@ -20,8 +22,16 @@ const ORDER = [0, 1, 2, 3, 2, 1]; // palette order along the stream, looping
 const HUE = 0.42; // screens of stream per colour step
 const DRIFT = 0.55; // screens the stream moves up per screen scrolled
 const FLOW = 0.7; // px the pulses travel down per px scrolled
-const POINTS = 44; // samples along each strand
+const POINTS = 64; // samples along each strand
+const STOPS = 16; // colour stops down the screen
 const GLOW_SCALE = 1 / 6; // the soft glow is drawn small, then blurred up
+const HEADINGS = "main h1, main h2"; // the stream steers clear of the copy block around each of these
+const BODY = "main h3, main p, main blockquote"; // other copy only dims the stream behind it
+const SHIELDED = ".card-premium"; // copy on its own frosted panel needs no help
+
+type Box = { l: number; r: number; t: number; b: number };
+// Text boxes are relative to the block. `steer` blocks push the stream aside, towards `right` or left.
+type Copy = { el: Element; steer: boolean; right: boolean; texts: Box[] };
 
 type Strand = {
   o: number; // position across the ribbon, -1..1
@@ -42,7 +52,7 @@ const ease = (from: number, to: number, v: number) => {
 };
 
 // Shape of the stream, in screens measured down its length.
-const centre = (y: number) => 0.5 + 0.27 * Math.sin(y * 1.6 + 1.35) + 0.06 * Math.sin(y * 3.7 + 1);
+const centre = (y: number) => 0.62 + 0.22 * Math.sin(y * 1.6 + 1.35) + 0.06 * Math.sin(y * 3.7 + 1);
 const twist = (y: number, t: number) => y * 2 + 0.47 - t * 0.00004;
 const focus = (y: number) => ease(0.2, 0.65, 0.5 + 0.5 * Math.sin(y * 1.9 + 1));
 
@@ -113,6 +123,43 @@ export function LightStream() {
     const half = new Float32Array(POINTS + 1);
     const turn = new Float32Array(POINTS + 1);
     const along = new Float32Array(POINTS + 1);
+    const veil = new Float32Array(POINTS + 1); // how much of the ribbon sits on copy at each sample
+    let copy: Copy[] = [];
+    const near: (Box & { steer: boolean; right: boolean })[] = [];
+
+    // Where the copy is, measured once per layout.
+    const measure = () => {
+      const blocks = new Set<Element>();
+      document.querySelectorAll(HEADINGS).forEach((el) => blocks.add(el.closest(".reveal") ?? el));
+      const steering = blocks.size;
+      document.querySelectorAll(BODY).forEach((el) => {
+        if (el.closest(SHIELDED) || [...blocks].some((block) => block.contains(el))) return;
+        blocks.add(el);
+      });
+      const range = document.createRange();
+      copy = [...blocks].map((el, index) => {
+        const box = el.getBoundingClientRect();
+        const steer = index < steering;
+        const own = steer && !el.matches("h1, h2") ? [...el.querySelectorAll("h1, h2, p")] : [el];
+        const texts: Box[] = [];
+        let left = Infinity,
+          right = -Infinity;
+        for (const text of own) {
+          range.selectNodeContents(text);
+          const q = range.getBoundingClientRect();
+          if (!q.width) continue;
+          left = Math.min(left, q.left);
+          right = Math.max(right, q.right);
+          texts.push({
+            l: q.left - box.left,
+            r: q.right - box.left,
+            t: q.top - box.top,
+            b: q.bottom - box.top,
+          });
+        }
+        return { el, steer, right: window.innerWidth - right >= left, texts };
+      });
+    };
 
     const draw = (t: number) => {
       const y0 = (s / h) * DRIFT; // how far down the stream the top of the screen is
@@ -123,15 +170,58 @@ export function LightStream() {
       // Calmer behind body copy than behind the hero, and on narrow screens where it sits under the text.
       const dim = (1 - 0.3 * ease(0.2, 1, s / h)) * (w < 640 ? 0.75 : 1);
 
+      // Copy on or near the screen, in screen coordinates.
+      near.length = 0;
+      for (const { el, steer, right, texts } of copy) {
+        const box = el.getBoundingClientRect();
+        if (box.bottom < -0.6 * h || box.top > 1.6 * h) continue;
+        for (const q of texts) {
+          const l = box.left + q.l;
+          const t = box.top + q.t;
+          near.push({ l, r: box.left + q.r, t, b: box.top + q.b, steer, right });
+        }
+      }
+
       for (let j = 0; j <= POINTS; j++) {
         const y = top + (span * j) / POINTS;
         const d = y0 + y / h;
-        const bend = pull * 0.14 * Math.exp(-(((y - py) / (0.22 * h)) ** 2));
-        const x = centre(d) * w;
-        cx[j] = x + (px - x) * bend;
-        half[j] = spread * (1 + 0.25 * Math.sin(d * 0.9 + 0.5));
+        const reach = spread * (1 + 0.25 * Math.sin(d * 0.9 + 0.5));
+        let x = centre(d) * w;
+        let cover = 0;
+        for (const q of near) {
+          if (!q.steer) continue;
+          const gap = Math.max(q.t - 30 - y, y - q.b - 30, 0); // px above or below this text
+          const beside = 1 - ease(0, 0.5 * h, gap);
+          // Bend away to the emptier side of the block, as far as the screen allows.
+          const clear = reach * 0.85 + 28;
+          const goal = q.right ? Math.min(q.r + clear, w * 0.9) : Math.max(q.l - clear, w * 0.1);
+          if (q.right ? x < goal : x > goal) x += (goal - x) * beside;
+        }
+        // Whatever still lies on copy gets veiled.
+        for (const q of near) {
+          const gap = Math.max(q.t - 30 - y, y - q.b - 30, 0);
+          const lap = Math.min(x + reach * 0.8, q.r + 12) - Math.max(x - reach * 0.8, q.l - 12);
+          cover = Math.max(cover, clamp(lap / (reach * 1.6)) * (1 - ease(0, 0.14 * h, gap)));
+        }
+        cx[j] = x;
+        half[j] = reach;
         turn[j] = twist(d, reduce ? 0 : t);
         along[j] = d;
+        veil[j] = ease(0.1, 0.7, cover);
+      }
+      // Round off the swerves so the ribbon never kinks, then lean towards the pointer.
+      for (let pass = 0; pass < 8; pass++) {
+        let before = cx[0]!;
+        for (let j = 1; j < POINTS; j++) {
+          const here = cx[j]!;
+          cx[j] = (before + 2 * here + cx[j + 1]!) / 4;
+          before = here;
+        }
+      }
+      for (let j = 0; j <= POINTS; j++) {
+        const y = top + (span * j) / POINTS;
+        const bend = pull * 0.14 * Math.exp(-(((y - py) / (0.22 * h)) ** 2));
+        cx[j] = cx[j]! + (px - cx[j]!) * bend;
       }
       const trace = (o: number, lean: number, i: number) => {
         const path = new Path2D();
@@ -145,13 +235,20 @@ export function LightStream() {
         }
         return path;
       };
-      const paint = (c: CanvasRenderingContext2D, shift: number, alpha: (d: number) => number) => {
+      // `hide` is how much of the light is taken away where the ribbon lies on copy.
+      const paint = (
+        c: CanvasRenderingContext2D,
+        shift: number,
+        hide: number,
+        alpha: (d: number) => number,
+      ) => {
         const g = c.createLinearGradient(0, top, 0, top + span);
-        for (let i = 0; i <= 12; i++) {
-          const y = top + (span * i) / 12;
+        for (let i = 0; i <= STOPS; i++) {
+          const y = top + (span * i) / STOPS;
           const d = y0 + y / h;
-          const a = alpha(d) * clamp((grow - y / h) / 0.35) * dim;
-          g.addColorStop(i / 12, `rgba(${tint(d, shift)},${a.toFixed(3)})`);
+          const veiled = 1 - hide * veil[Math.round((i / STOPS) * POINTS)]!;
+          const a = alpha(d) * veiled * clamp((grow - y / h) / 0.35) * dim;
+          g.addColorStop(i / STOPS, `rgba(${tint(d, shift)},${a.toFixed(3)})`);
         }
         return g;
       };
@@ -161,7 +258,7 @@ export function LightStream() {
       glow.clearRect(0, 0, w, h);
       glow.globalCompositeOperation = "lighter";
       glow.lineCap = glow.lineJoin = "round";
-      glow.strokeStyle = paint(glow, 0, (d) => 0.55 + 0.65 * (1 - focus(d)));
+      glow.strokeStyle = paint(glow, 0, 0.55, (d) => 0.55 + 0.3 * (1 - focus(d)));
       glow.lineWidth = spread * 0.42;
       glow.globalAlpha = 0.2;
       for (let i = 0; i < 7; i++) glow.stroke(trace(-0.8 + (1.6 * i) / 6, 0, i));
@@ -175,8 +272,8 @@ export function LightStream() {
       ctx.globalCompositeOperation = "lighter";
       ctx.lineJoin = "round";
       const sharp = (d: number) => 0.3 + 0.7 * focus(d);
-      const main = paint(ctx, 0, sharp);
-      const accent = paint(ctx, 2, sharp);
+      const main = paint(ctx, 0, 0.85, sharp);
+      const accent = paint(ctx, 2, 0.85, sharp);
       const lift = 1 + speed * 0.6;
       strands.forEach((st, i) => {
         const path = trace(st.o, st.lean, i);
@@ -214,10 +311,13 @@ export function LightStream() {
       glowCanvas.height = Math.ceil(h * GLOW_SCALE);
       spread = Math.min(w, h) * 0.24;
       strands = makeStrands(w < 640 ? 64 : 120);
+      measure();
       if (reduce) draw(0);
     };
     resize();
     window.addEventListener("resize", resize);
+    let live = true;
+    void document.fonts.ready.then(() => live && resize()); // text boxes shift once the web fonts load
 
     if (reduce) {
       const onScroll = () => {
@@ -226,6 +326,7 @@ export function LightStream() {
       };
       window.addEventListener("scroll", onScroll, { passive: true });
       return () => {
+        live = false;
         window.removeEventListener("scroll", onScroll);
         window.removeEventListener("resize", resize);
       };
@@ -251,6 +352,7 @@ export function LightStream() {
     document.documentElement.addEventListener("pointerleave", onLeave);
     raf = requestAnimationFrame(loop);
     return () => {
+      live = false;
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMouse);
