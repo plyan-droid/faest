@@ -1,26 +1,41 @@
 # Faest
 
-the inspiration is from this page look at the video.... https://www.getlayers.ai/templates?layer=relay  but follow faest logo and color theme(last pic)
+Marketing site for Faest — superintelligence for business processes, not another
+chat window.
 
-This project was built with [Lovable](https://lovable.dev).
+**Live:** [faest.lovable.app](https://faest.lovable.app)
 
-**Live app**: https://faest.lovable.app
+**The argument the site makes:** most AI answers messages. This learns what
+actually helps. The centrepiece is a single worked example — one incident in a
+mall management operation, start to finish, with exactly one human decision in
+the chain. That one concrete walkthrough does more than any feature grid.
 
-## Build with Lovable
+**Who it's for:** operations teams evaluating whether an agent can carry real
+work rather than deflect tickets.
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/2141cf78-228c-4772-be92-6319b230f861).
+## What I did
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Site structure, copy and build. The decision worth naming: leading with one
+end-to-end incident instead of a capability list. Prospects don't ask what the
+product can do, they ask what happens when something goes wrong at 2am — so the
+page answers that first and lists capabilities second.
 
-## Development
+The scoping call is the only call to action, repeated without a hard sell:
+"No commitment required. We'll scope it with you."
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Stack
 
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+TanStack Start, React, Tailwind, shadcn/ui. Custom components for the light-stream
+motion, the solution thumbnails and the trust strips.
+
+## Run it
+
+```bash
+bun install
+bun run dev
 ```
+
+## Note on the design reference
+
+Motion and pacing were studied from getlayers.ai. Layout, copy and visual language
+are original and follow Faest's own logo and colour system.
